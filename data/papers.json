@@ -1,0 +1,4678 @@
+{
+  "meta": {
+    "survey_title": "Understanding Mind-Act Coordination in Robotic Manipulation: A Comprehensive Survey",
+    "repo_url": "https://github.com/SinceTodayL/Awesome-Mind2Act",
+    "companion_benchmark": {
+      "name": "Mind2Act World",
+      "url": "https://arxiv.org/abs/2611.26444"
+    },
+    "updated": "2026-12-08",
+    "total_unique_papers": 323,
+    "total_domain_entries": 281
+  },
+  "related_surveys": [
+    {
+      "key": "kroemer2021review",
+      "short_name": "Kroemer et al.",
+      "title": "A Review of Robot Learning for Manipulation: Challenges, Representations, and Algorithms",
+      "year": "2021",
+      "venue": "Journal of Machine Learning Re...",
+      "question": "How can manipulation learning be formalized in one framework?",
+      "axis": "Challenges, representations, and algorithms",
+      "paper_url": "https://jmlr.org/papers/v22/19-804.html"
+    },
+    {
+      "key": "garrett2021integrated",
+      "short_name": "Garrett et al.",
+      "title": "Integrated Task and Motion Planning",
+      "year": "2021",
+      "venue": "IEEE T-RO",
+      "question": "How can discrete task planning and continuous motion planning be solved together?",
+      "axis": "Continuous subproblems and the integration of discrete and continuous search",
+      "paper_url": "https://doi.org/10.1146/annurev-control-091420-084139"
+    },
+    {
+      "key": "firoozi2023foundation",
+      "short_name": "Firoozi et al.",
+      "title": "Foundation Models in Robotics: Applications, Challenges, and the Future",
+      "year": "2023",
+      "venue": "arXiv:2312.07843",
+      "question": "How do pretrained foundation models improve perception, decision-making, and control?",
+      "axis": "Foundation-model contributions to perception, decision-making, and control",
+      "paper_url": "https://arxiv.org/abs/2312.07843v1"
+    },
+    {
+      "key": "hu2023generalpurpose",
+      "short_name": "Hu et al.",
+      "title": "Toward General-Purpose Robots via Foundation Models: A Survey and Meta-Analysis",
+      "year": "2023",
+      "venue": "arXiv:2312.08782",
+      "question": "How can foundation models make robots general-purpose, and what would a robotics-specific one be?",
+      "axis": "Existing foundation models applied to robotics, and robotics-specific foundation models",
+      "paper_url": "https://arxiv.org/abs/2312.08782v3"
+    },
+    {
+      "key": "xu2024robotics",
+      "short_name": "Xu et al.",
+      "title": "A Survey on Robotics with Foundation Models: toward Embodied AI",
+      "year": "2024",
+      "venue": "arXiv:2402.02385",
+      "question": "How do foundation models support manipulation from high-level planning to low-level control?",
+      "axis": "High-level planning and low-level control; datasets, simulators, and benchmarks",
+      "paper_url": "https://arxiv.org/abs/2402.02385v1"
+    },
+    {
+      "key": "ma2024vla",
+      "short_name": "Ma et al.",
+      "title": "A Survey on Vision-Language-Action Models for Embodied AI",
+      "year": "2024",
+      "venue": "arXiv:2405.14093",
+      "question": "What are the components, control policies, and task planners of VLA models?",
+      "axis": "VLA components, low-level control policies, and high-level task planners",
+      "paper_url": "https://arxiv.org/abs/2405.14093v8"
+    },
+    {
+      "key": "liu2024embodied",
+      "short_name": "Liu et al.",
+      "title": "Aligning Cyber Space with Physical World: A Comprehensive Survey on Embodied AI",
+      "year": "2024",
+      "venue": "arXiv:2407.06886",
+      "question": "How do multimodal large models and world models advance embodied AI?",
+      "axis": "Embodied perception, interaction, agents, and sim-to-real adaptation",
+      "paper_url": "https://arxiv.org/abs/2407.06886v8"
+    },
+    {
+      "key": "long2025simulators",
+      "short_name": "Long et al.",
+      "title": "A Survey: Learning Embodied Intelligence from Physical Simulators and World Models",
+      "year": "2025",
+      "venue": "arXiv:2507.00917",
+      "question": "How do physical simulators and world models jointly support embodied learning?",
+      "axis": "Physical simulators and world models",
+      "paper_url": "https://arxiv.org/abs/2507.00917v3"
+    },
+    {
+      "key": "zhong2025tokenization",
+      "short_name": "Zhong et al.",
+      "title": "A Survey on Vision-Language-Action Models: An Action Tokenization Perspective",
+      "year": "2025",
+      "venue": "arXiv:2507.01925",
+      "question": "How do VLA models differ in the action tokens they produce?",
+      "axis": "Types of action token, from language and code to raw actions",
+      "paper_url": "https://arxiv.org/abs/2507.01925v1"
+    },
+    {
+      "key": "liang2025decision",
+      "short_name": "Liang et al.",
+      "title": "Large Model Empowered Embodied AI: A Survey on Decision-Making and Embodied Learning",
+      "year": "2025",
+      "venue": "arXiv:2508.10399",
+      "question": "How do large models improve embodied decision-making and learning?",
+      "axis": "Hierarchical and end-to-end decision-making; imitation and reinforcement learning; world models",
+      "paper_url": "https://arxiv.org/abs/2508.10399v1"
+    },
+    {
+      "key": "shao2025large",
+      "short_name": "Shao et al.",
+      "title": "Large VLM-based Vision-Language-Action Models for Robotic Manipulation: A Survey",
+      "year": "2025",
+      "venue": "arXiv:2508.13073",
+      "question": "How are VLA models built on large vision–language models (VLMs) structured and extended for manipulation?",
+      "axis": "Monolithic (single- or dual-system) and hierarchical VLA architectures",
+      "paper_url": "https://arxiv.org/abs/2508.13073v3"
+    },
+    {
+      "key": "li2025manipulation",
+      "short_name": "Li et al.",
+      "title": "Survey of Vision-Language-Action Models for Embodied Manipulation",
+      "year": "2025",
+      "venue": "arXiv:2508.15201",
+      "question": "How are VLA models for manipulation built, trained, and evaluated?",
+      "axis": "VLA structures, datasets, pre- and post-training, and evaluation",
+      "paper_url": "https://arxiv.org/abs/2508.15201v2"
+    },
+    {
+      "key": "bai2025unified",
+      "short_name": "Bai et al. (unified)",
+      "title": "Towards a Unified Understanding of Robot Manipulation: A Comprehensive Survey",
+      "year": "2025",
+      "venue": "arXiv:2510.10903",
+      "question": "How can manipulation methods, data, and bottlenecks be organized in one taxonomy?",
+      "axis": "High-level planning and low-level learning-based control; data and generalization bottlenecks",
+      "paper_url": "https://arxiv.org/abs/2510.10903v2"
+    },
+    {
+      "key": "yu2025efficient",
+      "short_name": "Yu et al.",
+      "title": "A Survey on Efficient Vision-Language-Action Models",
+      "year": "2025",
+      "venue": "arXiv:2510.24795",
+      "question": "How can VLA efficiency be improved across model, training, and data?",
+      "axis": "Efficiency of model design, training, and data collection",
+      "paper_url": "https://arxiv.org/abs/2510.24795v3"
+    },
+    {
+      "key": "bai2025planning",
+      "short_name": "Bai et al. (planning)",
+      "title": "Embodied Robot Manipulation in the Era of Foundation Models: Planning and Learning Perspectives",
+      "year": "2025",
+      "venue": "arXiv:2512.22983",
+      "question": "How do foundation models serve planning and action modeling in manipulation?",
+      "axis": "High-level planning and low-level action modeling",
+      "paper_url": "https://arxiv.org/abs/2512.22983v2"
+    },
+    {
+      "key": "grover2026edge",
+      "short_name": "Grover et al.",
+      "title": "Embodied Foundation Models at the Edge: A Survey of Deployment Constraints and Mitigation Strategies",
+      "year": "2026",
+      "venue": "arXiv:2603.16952",
+      "question": "Which deployment constraints decide whether embodied foundation models run reliably at the edge?",
+      "axis": "Coupled deployment barriers such as memory bandwidth, latency, and timing variability",
+      "paper_url": "https://arxiv.org/abs/2603.16952v2"
+    },
+    {
+      "key": "wang2026data",
+      "short_name": "Wang et al.",
+      "title": "Vision-Language-Action in Robotics: A Survey of Datasets, Benchmarks, and Data Engines",
+      "year": "2026",
+      "venue": "arXiv:2604.23001",
+      "question": "How should datasets, benchmarks, and data engines evolve for VLA research?",
+      "axis": "Datasets, benchmarks, and data engines",
+      "paper_url": "https://arxiv.org/abs/2604.23001v1"
+    },
+    {
+      "key": "ma2026videos",
+      "short_name": "Ma et al.",
+      "title": "Robot Learning from Human Videos: A Survey",
+      "year": "2026",
+      "venue": "arXiv:2604.27621",
+      "question": "How can human videos be turned into robot skills?",
+      "axis": "Task-, observation-, and action-oriented transfer from human videos",
+      "paper_url": "https://arxiv.org/abs/2604.27621v1"
+    },
+    {
+      "key": "hou2026world",
+      "short_name": "Hou et al.",
+      "title": "World Model for Robot Learning: A Comprehensive Survey",
+      "year": "2026",
+      "venue": "arXiv:2605.00080",
+      "question": "What roles do world models play in robot learning?",
+      "axis": "World models coupled with policies, as learned simulators, and as video models",
+      "paper_url": "https://arxiv.org/abs/2605.00080v1"
+    },
+    {
+      "key": "qin2026agentic",
+      "short_name": "Qin et al.",
+      "title": "Towards Agentic Robots: Model, Data, Environment, and Harness",
+      "year": "2026",
+      "venue": "arXiv:2610.20442",
+      "question": "How can agentic functions be combined into a complete robot system?",
+      "axis": "Model, Data, Environment, and Harness, in seventeen categories",
+      "paper_url": "https://arxiv.org/abs/2610.20442v1"
+    }
+  ],
+  "domains": [
+    {
+      "name": "Data",
+      "categories": [
+        {
+          "name": "Collection",
+          "papers": [
+            {
+              "key": "agibotworld2025colosseo",
+              "short_name": "AgiBot World",
+              "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+              "year": "2025",
+              "venue": "arXiv:2503.06669",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Real-robot teleoperation at scale",
+              "paper_url": "https://arxiv.org/abs/2503.06669v5",
+              "code_url": "https://github.com/OpenDriveLab/AgiBot-World"
+            },
+            {
+              "key": "wu2025robomind",
+              "short_name": "RoboMIND",
+              "title": "RoboMIND: Benchmark on Multi-embodiment Intelligence Normative Data for Robot Manipulation",
+              "year": "2025",
+              "venue": "arXiv:2412.13877",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Real-robot teleoperation at scale",
+              "paper_url": "https://arxiv.org/abs/2412.13877v3",
+              "code_url": "https://github.com/Open-X-Humanoid/x-humanoid-training-toolchain"
+            },
+            {
+              "key": "openx2024embodiment",
+              "short_name": "Open X-Embodiment",
+              "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+              "year": "2024",
+              "venue": "ICRA",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Real-robot teleoperation at scale",
+              "paper_url": "https://doi.org/10.1109/ICRA57147.2024.10611477",
+              "code_url": "https://github.com/google-deepmind/open_x_embodiment"
+            },
+            {
+              "key": "khazatsky2024droid",
+              "short_name": "DROID",
+              "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+              "year": "2024",
+              "venue": "RSS",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Real-robot teleoperation at scale",
+              "paper_url": "https://doi.org/10.15607/RSS.2024.XX.120",
+              "code_url": "https://github.com/droid-dataset/droid"
+            },
+            {
+              "key": "chi2024umi",
+              "short_name": "UMI",
+              "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+              "year": "2024",
+              "venue": "arXiv:2402.10329",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Low-cost and robot-free interfaces",
+              "paper_url": "https://arxiv.org/abs/2402.10329v3",
+              "code_url": "https://github.com/real-stanford/universal_manipulation_interface"
+            },
+            {
+              "key": "wang2024dexcap",
+              "short_name": "DexCap",
+              "title": "DexCap: Scalable and Portable Mocap Data Collection System for Dexterous Manipulation",
+              "year": "2024",
+              "venue": "arXiv:2403.07788",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Low-cost and robot-free interfaces",
+              "paper_url": "https://arxiv.org/abs/2403.07788v2",
+              "code_url": "https://github.com/j96w/DexCap"
+            },
+            {
+              "key": "zhao2023act",
+              "short_name": "ALOHA",
+              "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+              "year": "2023",
+              "venue": "arXiv:2304.13705",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Low-cost and robot-free interfaces",
+              "paper_url": "https://arxiv.org/abs/2304.13705v1",
+              "code_url": "https://github.com/tonyzhaozh/act"
+            },
+            {
+              "key": "liu2022sirius",
+              "short_name": "Sirius",
+              "title": "Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment",
+              "year": "2022",
+              "venue": "arXiv:2211.08416",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Failure, recovery, and intervention",
+              "paper_url": "https://arxiv.org/abs/2211.08416v3",
+              "code_url": "https://github.com/UT-Austin-RPL/sirius"
+            },
+            {
+              "key": "grauman2021ego4d",
+              "short_name": "Ego4D",
+              "title": "Ego4D: Around the World in 3,000 Hours of Egocentric Video",
+              "year": "2021",
+              "venue": "arXiv:2110.07058",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Human and Internet video",
+              "paper_url": "https://arxiv.org/abs/2110.07058v3",
+              "code_url": "https://github.com/facebookresearch/Ego4d"
+            },
+            {
+              "key": "kelly2018hgdagger",
+              "short_name": "HG-DAgger",
+              "title": "HG-DAgger: Interactive Imitation Learning with Human Experts",
+              "year": "2018",
+              "venue": "arXiv:1810.02890",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Failure, recovery, and intervention",
+              "paper_url": "https://arxiv.org/abs/1810.02890v2",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "BridgeData V2",
+              "title": "BridgeData V2",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2308.12952",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Generation",
+          "papers": [
+            {
+              "key": "pfaff2026scenesmith",
+              "short_name": "SceneSmith",
+              "title": "SceneSmith: Agentic Generation of Simulation-Ready Indoor Scenes",
+              "year": "2026",
+              "venue": "arXiv:2602.09153",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Text-driven scenes",
+              "paper_url": "https://arxiv.org/abs/2602.09153v2",
+              "code_url": "https://github.com/nepfaff/scenesmith"
+            },
+            {
+              "key": "xia2026sage",
+              "short_name": "SAGE",
+              "title": "SAGE: Scalable Agentic 3D Scene Generation for Embodied AI",
+              "year": "2026",
+              "venue": "arXiv:2602.10116",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Text-driven scenes",
+              "paper_url": "https://arxiv.org/abs/2602.10116v2",
+              "code_url": "https://github.com/NVlabs/sage"
+            },
+            {
+              "key": "xu2026muse",
+              "short_name": "MUSE",
+              "title": "MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction",
+              "year": "2026",
+              "venue": "arXiv:2606.14168",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Text-driven scenes",
+              "paper_url": "https://arxiv.org/abs/2606.14168v1",
+              "code_url": ""
+            },
+            {
+              "key": "xu2026gif",
+              "short_name": "GIF",
+              "title": "GIF: Agentic Generation of Interactive and Functional Object Compositions for Robot Learning",
+              "year": "2026",
+              "venue": "arXiv:2609.05927",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Text-driven scenes",
+              "paper_url": "https://arxiv.org/abs/2609.05927v2",
+              "code_url": ""
+            },
+            {
+              "key": "li2026phiscene",
+              "short_name": "\\phi-Scene",
+              "title": "\\phi-Scene: Physically Grounded Image-to-3D Scene Reconstruction",
+              "year": "2026",
+              "venue": "arXiv:2606.21596",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Single-image scenes",
+              "paper_url": "https://arxiv.org/abs/2606.21596v2",
+              "code_url": ""
+            },
+            {
+              "key": "ma2026rest3d",
+              "short_name": "REST3D",
+              "title": "REST3D: Reconstructing Physically Stable 3D Scenes from a Single Image",
+              "year": "2026",
+              "venue": "arXiv:2605.30338",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Single-image scenes",
+              "paper_url": "https://arxiv.org/abs/2605.30338v2",
+              "code_url": "https://github.com/ShirleyMaxx/REST3D"
+            },
+            {
+              "key": "lee2026simuscene",
+              "short_name": "SimuScene",
+              "title": "SimuScene: Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image",
+              "year": "2026",
+              "venue": "arXiv:2606.03994",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Single-image scenes",
+              "paper_url": "https://arxiv.org/abs/2606.03994v1",
+              "code_url": ""
+            },
+            {
+              "key": "yin2026viga",
+              "short_name": "VIGA",
+              "title": "Vision-as-Inverse-Graphics Agent via Interleaved Multimodal Reasoning",
+              "year": "2026",
+              "venue": "arXiv:2601.11109",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Single-image scenes",
+              "paper_url": "https://arxiv.org/abs/2601.11109v3",
+              "code_url": "https://github.com/Fugtemypt123/VIGA"
+            },
+            {
+              "key": "chen2026lumera",
+              "short_name": "Lumera",
+              "title": "Engine-Native Editable 3D World Reconstruction with Objects and Lighting",
+              "year": "2026",
+              "venue": "arXiv:2607.20889",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Single-image scenes",
+              "paper_url": "https://arxiv.org/abs/2607.20889v1",
+              "code_url": ""
+            },
+            {
+              "key": "xie2026codimrecon",
+              "short_name": "CoDimRecon",
+              "title": "CoDimRecon: Agentic Reconstruction of Sim-Ready 3D Scenes with Deformable Curves, Surfaces, and Volumes",
+              "year": "2026",
+              "venue": "arXiv:2609.36024",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2609.36024v3",
+              "code_url": ""
+            },
+            {
+              "key": "xia2026simrecon",
+              "short_name": "SimRecon",
+              "title": "SimRecon: SimReady Compositional Scene Reconstruction from Real Videos",
+              "year": "2026",
+              "venue": "arXiv:2603.02133",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2603.02133v2",
+              "code_url": "https://github.com/xiac20/SimRecon"
+            },
+            {
+              "key": "dong2026replicateanyscene",
+              "short_name": "Repl\\allowbreak icateAnyScene",
+              "title": "ReplicateAnyScene: Zero-Shot Video-to-3D Composition via Textual-Visual-Spatial Alignment",
+              "year": "2026",
+              "venue": "arXiv:2604.10789",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2604.10789v1",
+              "code_url": "https://github.com/xiac20/ReplicateAnyScene"
+            },
+            {
+              "key": "xia2026fire3d",
+              "short_name": "FIRE3D",
+              "title": "FIRE3D: Feed-forward Interactive 3D Scene Reconstruction Within A Minute",
+              "year": "2026",
+              "venue": "arXiv:2609.08848",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2609.08848v2",
+              "code_url": "https://github.com/xiahongchi/Fire3D"
+            },
+            {
+              "key": "qin2026lucida",
+              "short_name": "Lucida",
+              "title": "Lucida: Parse, Generate, and Place for Composable Real-to-Sim Scene Modeling",
+              "year": "2026",
+              "venue": "arXiv:2608.30821",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2608.30821v1",
+              "code_url": ""
+            },
+            {
+              "key": "xie2026mesongsplus",
+              "short_name": "MesonGS++",
+              "title": "MesonGS++: Post-training Compression of 3D Gaussian Splatting with Hyperparameter Searching",
+              "year": "2026",
+              "venue": "arXiv:2604.26799",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Appearance",
+              "paper_url": "https://arxiv.org/abs/2604.26799v2",
+              "code_url": "https://github.com/mmlab-sigs/mesongs_plus"
+            },
+            {
+              "key": "zheng2026barrierfree",
+              "short_name": "Barrier-free elastodynamics",
+              "title": "Robust and Efficient Penetration-Free Elastodynamics without Barriers",
+              "year": "2026",
+              "venue": "ACM Transactions on Graphics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Guaranteed contact",
+              "paper_url": "https://doi.org/10.1145/3811035",
+              "code_url": "https://github.com/wiso-enoji/libuipc/tree/AL-release/apps/AL_examples"
+            },
+            {
+              "key": "luo2026bipc",
+              "short_name": "B-IPC",
+              "title": "Sharing Structure, Not Decisions: Batched Incremental Potential Contact for Robot Rollouts",
+              "year": "2026",
+              "venue": "arXiv:2611.39802",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Programmable and differentiable",
+              "paper_url": "https://arxiv.org/abs/2611.39802v1",
+              "code_url": ""
+            },
+            {
+              "key": "gu2026geniworld",
+              "short_name": "GeniWorld",
+              "title": "GeniWorld: A Generalizable Interactive World Model for Robotic Manipulation via Visual Actions",
+              "year": "2026",
+              "venue": "arXiv:2608.06332",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://arxiv.org/abs/2608.06332v2",
+              "code_url": ""
+            },
+            {
+              "key": "gao2026dreamdojo",
+              "short_name": "DreamDojo",
+              "title": "DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos",
+              "year": "2026",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://arxiv.org/abs/2602.06949",
+              "code_url": "https://github.com/NVIDIA/DreamDojo"
+            },
+            {
+              "key": "shen2026embodiedswe",
+              "short_name": "EmbodiedSWE",
+              "title": "EmbodiedSWE: Coding Agents for Long Horizon Dexterous Robotics",
+              "year": "2026",
+              "venue": "arXiv:2609.27308",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Coding-Agent Trajectory Synthesis (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2609.27308",
+              "code_url": ""
+            },
+            {
+              "key": "lin2025pat3d",
+              "short_name": "PAT3D",
+              "title": "PAT3D: Physics-Augmented Text-to-3D Scene Generation",
+              "year": "2025",
+              "venue": "arXiv:2511.21978",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Text-driven scenes",
+              "paper_url": "https://arxiv.org/abs/2511.21978v2",
+              "code_url": "https://github.com/Simulation-Intelligence/PAT3D"
+            },
+            {
+              "key": "shi2025scenemaker",
+              "short_name": "SceneMaker",
+              "title": "SceneMaker: Open-set 3D Scene Generation with Decoupled De-occlusion and Pose Estimation Model",
+              "year": "2025",
+              "venue": "arXiv:2512.10957",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Single-image scenes",
+              "paper_url": "https://arxiv.org/abs/2512.10957v1",
+              "code_url": "https://github.com/IDEA-Research/SceneMaker"
+            },
+            {
+              "key": "wang2025tabletopgen",
+              "short_name": "TabletopGen",
+              "title": "TabletopGen: Tabletop Scene Generation and Interactive Simulation for Robotic Manipulation",
+              "year": "2025",
+              "venue": "arXiv:2512.01204",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Single-image scenes",
+              "paper_url": "https://arxiv.org/abs/2512.01204v4",
+              "code_url": "https://github.com/D-Robotics-AI-Lab/TabletopGen"
+            },
+            {
+              "key": "ni2025dprecon",
+              "short_name": "DP-Recon",
+              "title": "Decompositional Neural Scene Reconstruction with Generative Diffusion Prior",
+              "year": "2025",
+              "venue": "arXiv:2503.14830",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2503.14830v1",
+              "code_url": "https://github.com/DP-Recon/DP-Recon"
+            },
+            {
+              "key": "yang2025instascene",
+              "short_name": "InstaScene",
+              "title": "InstaScene: Towards Complete 3D Instance Decomposition and Reconstruction from Cluttered Scenes",
+              "year": "2025",
+              "venue": "arXiv:2507.08416",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2507.08416v2",
+              "code_url": "https://github.com/zju3dv/InstaScene"
+            },
+            {
+              "key": "xia2025holoscene",
+              "short_name": "HoloScene",
+              "title": "HoloScene: Simulation-Ready Interactive 3D Worlds from a Single Video",
+              "year": "2025",
+              "venue": "arXiv:2510.05560",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2510.05560v1",
+              "code_url": "https://github.com/xiahongchi/HoloScene"
+            },
+            {
+              "key": "yu2025metascenes",
+              "short_name": "MetaScenes",
+              "title": "MetaScenes: Towards Automated Replica Creation for Real-world 3D Scans",
+              "year": "2025",
+              "venue": "arXiv:2505.02388",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Asset retrieval and digital twins",
+              "paper_url": "https://arxiv.org/abs/2505.02388v1",
+              "code_url": "https://github.com/meta-scenes/MetaScenes"
+            },
+            {
+              "key": "huang2025litereality",
+              "short_name": "LiteReality",
+              "title": "LiteReality: Graphics-Ready 3D Scene Reconstruction from RGB-D Scans",
+              "year": "2025",
+              "venue": "arXiv:2507.02861",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Asset retrieval and digital twins",
+              "paper_url": "https://arxiv.org/abs/2507.02861v3",
+              "code_url": "https://github.com/LiteReality/LiteReality"
+            },
+            {
+              "key": "zakka2025playground",
+              "short_name": "MuJoCo Playground",
+              "title": "MuJoCo Playground",
+              "year": "2025",
+              "venue": "arXiv:2502.08844",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Throughput engines",
+              "paper_url": "https://arxiv.org/abs/2502.08844v1",
+              "code_url": "https://github.com/google-deepmind/mujoco_playground"
+            },
+            {
+              "key": "nvidia2025isaacsim",
+              "short_name": "Isaac Sim",
+              "title": "NVIDIA Isaac Sim",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Throughput engines",
+              "paper_url": "https://github.com/isaac-sim/IsaacSim",
+              "code_url": "https://github.com/isaac-sim/IsaacSim"
+            },
+            {
+              "key": "nvidia2025isaaclab",
+              "short_name": "Isaac Lab",
+              "title": "Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning",
+              "year": "2025",
+              "venue": "arXiv:2511.04831",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Throughput engines",
+              "paper_url": "https://arxiv.org/abs/2511.04831v1",
+              "code_url": "https://github.com/isaac-sim/IsaacLab"
+            },
+            {
+              "key": "newton2025",
+              "short_name": "Newton",
+              "title": "Newton: GPU-accelerated physics simulation for robotics and simulation research",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Programmable and differentiable",
+              "paper_url": "https://github.com/newton-physics/newton",
+              "code_url": "https://github.com/newton-physics/newton"
+            },
+            {
+              "key": "mujocowarp2025",
+              "short_name": "MuJoCo Warp",
+              "title": "MuJoCo Warp (MJWarp)",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Programmable and differentiable",
+              "paper_url": "https://github.com/google-deepmind/mujoco_warp",
+              "code_url": "https://github.com/google-deepmind/mujoco_warp"
+            },
+            {
+              "key": "chen2025robotwin2",
+              "short_name": "RoboTwin 2.0",
+              "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+              "year": "2025",
+              "venue": "arXiv:2506.18088",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Generated tasks and environments",
+              "paper_url": "https://arxiv.org/abs/2506.18088v2",
+              "code_url": "https://github.com/RoboTwin-Platform/RoboTwin"
+            },
+            {
+              "key": "xue2025demogen",
+              "short_name": "DemoGen",
+              "title": "DemoGen: Synthetic Demonstration Generation for Data-Efficient Visuomotor Policy Learning",
+              "year": "2025",
+              "venue": "arXiv:2502.16932",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multiplying demonstrations",
+              "paper_url": "https://arxiv.org/abs/2502.16932v1",
+              "code_url": "https://github.com/TEA-Lab/DemoGen"
+            },
+            {
+              "key": "yu2025r2r2r",
+              "short_name": "Real\\allowbreak 2Render2Real",
+              "title": "Real2Render2Real: Scaling Robot Data Without Dynamics Simulation or Robot Hardware",
+              "year": "2025",
+              "venue": "arXiv:2505.09601",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multiplying demonstrations",
+              "paper_url": "https://arxiv.org/abs/2505.09601v1",
+              "code_url": "https://github.com/uynitsuj/real2render2real"
+            },
+            {
+              "key": "gu2025igen",
+              "short_name": "IGen",
+              "title": "IGen: Scalable Data Generation for Robot Learning from Open-World Images",
+              "year": "2025",
+              "venue": "arXiv:2512.01773",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Multiplying demonstrations",
+              "paper_url": "https://arxiv.org/abs/2512.01773v2",
+              "code_url": ""
+            },
+            {
+              "key": "guo2025ctrlworld",
+              "short_name": "Ctrl-World",
+              "title": "Ctrl-World: A Controllable Generative World Model for Robot Manipulation",
+              "year": "2025",
+              "venue": "arXiv:2510.10125",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://arxiv.org/abs/2510.10125v3",
+              "code_url": "https://github.com/Robert-gyj/Ctrl-World"
+            },
+            {
+              "key": "liao2025genieenvisioner",
+              "short_name": "Genie Envisioner",
+              "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
+              "year": "2025",
+              "venue": "arXiv:2508.05635",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://arxiv.org/abs/2508.05635v3",
+              "code_url": "https://github.com/AgiBotTech/Genie-Envisioner-V1"
+            },
+            {
+              "key": "jang2025dreamgen",
+              "short_name": "DreamGen",
+              "title": "DreamGen: Unlocking Generalization in Robot Learning through Video World Models",
+              "year": "2025",
+              "venue": "arXiv:2505.12705",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://arxiv.org/abs/2505.12705v2",
+              "code_url": "https://github.com/NVIDIA/GR00T-Dreams"
+            },
+            {
+              "key": "zhen2025tesseract",
+              "short_name": "TesserAct",
+              "title": "TesserAct: Learning 4D Embodied World Models",
+              "year": "2025",
+              "venue": "arXiv:2504.20995",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://arxiv.org/abs/2504.20995v1",
+              "code_url": "https://github.com/UMass-Embodied-AGI/TesserAct"
+            },
+            {
+              "key": "nvidia2025cosmos",
+              "short_name": "Cosmos",
+              "title": "Cosmos World Foundation Model Platform for Physical AI",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://arxiv.org/abs/2501.03575",
+              "code_url": "https://github.com/nvidia-cosmos/cosmos-predict1"
+            },
+            {
+              "key": "yang2024holodeck",
+              "short_name": "Holodeck",
+              "title": "Holodeck: Language Guided Generation of 3D Embodied AI Environments",
+              "year": "2024",
+              "venue": "CVPR",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Text-driven scenes",
+              "paper_url": "https://arxiv.org/abs/2312.09067",
+              "code_url": "https://github.com/allenai/Holodeck"
+            },
+            {
+              "key": "ardelean2025gen3dsr",
+              "short_name": "Gen3DSR",
+              "title": "Gen3DSR: Generalizable 3D Scene Reconstruction via Divide and Conquer from a Single View",
+              "year": "2024",
+              "venue": "arXiv:2404.03421",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Single-image scenes",
+              "paper_url": "https://arxiv.org/abs/2404.03421v2",
+              "code_url": "https://github.com/AndreeaDogaru/Gen3DSR"
+            },
+            {
+              "key": "chen2024urdformer",
+              "short_name": "URDFormer",
+              "title": "URDFormer: A Pipeline for Constructing Articulated Simulation Environments from Real-World Images",
+              "year": "2024",
+              "venue": "arXiv:2405.11656",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Articulated objects",
+              "paper_url": "https://arxiv.org/abs/2405.11656v3",
+              "code_url": "https://github.com/WEIRDLabUW/urdformer"
+            },
+            {
+              "key": "dai2024acdc",
+              "short_name": "ACDC",
+              "title": "Automated Creation of Digital Cousins for Robust Policy Learning",
+              "year": "2024",
+              "venue": "arXiv:2410.07408",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Articulated objects",
+              "paper_url": "https://arxiv.org/abs/2410.07408v3",
+              "code_url": "https://github.com/cremebrule/digital-cousins"
+            },
+            {
+              "key": "ni2024phyrecon",
+              "short_name": "PhyRecon",
+              "title": "PhyRecon: Physically Plausible Neural Scene Reconstruction",
+              "year": "2024",
+              "venue": "arXiv:2404.16666",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2404.16666v4",
+              "code_url": "https://github.com/PhyRecon/PhyRecon"
+            },
+            {
+              "key": "torne2024rialto",
+              "short_name": "RialTo",
+              "title": "Reconciling Reality through Simulation: A Real-to-Sim-to-Real Approach for Robust Manipulation",
+              "year": "2024",
+              "venue": "arXiv:2403.03949",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Asset retrieval and digital twins",
+              "paper_url": "https://arxiv.org/abs/2403.03949v3",
+              "code_url": "https://github.com/real-to-sim-to-real/RialToPolicyLearning"
+            },
+            {
+              "key": "xie2024mesongs",
+              "short_name": "MesonGS",
+              "title": "MesonGS: Post-training Compression of 3D Gaussians via Efficient Attribute Transformation",
+              "year": "2024",
+              "venue": "ECCV",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Appearance",
+              "paper_url": "https://arxiv.org/abs/2409.09756",
+              "code_url": "https://github.com/ShuzhaoXie/MesonGS"
+            },
+            {
+              "key": "xie2024sizegs",
+              "short_name": "SizeGS",
+              "title": "SizeGS: Size-aware Compression of 3D Gaussian Splatting via Mixed Integer Programming",
+              "year": "2024",
+              "venue": "arXiv:2412.05808",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Appearance",
+              "paper_url": "https://arxiv.org/abs/2412.05808v2",
+              "code_url": "https://github.com/mmlab-sigs/SizeGS"
+            },
+            {
+              "key": "tao2024maniskill3",
+              "short_name": "ManiSkill3",
+              "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+              "year": "2024",
+              "venue": "arXiv:2410.00425",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Throughput engines",
+              "paper_url": "https://arxiv.org/abs/2410.00425v2",
+              "code_url": "https://github.com/mani-skill/ManiSkill"
+            },
+            {
+              "key": "huang2024gipc",
+              "short_name": "GIPC",
+              "title": "GIPC: Fast and Stable Gauss-Newton Optimization of IPC Barrier Energy",
+              "year": "2024",
+              "venue": "ACM Transactions on Graphics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Guaranteed contact",
+              "paper_url": "https://arxiv.org/abs/2308.09400",
+              "code_url": "https://github.com/KemengHuang/GPU_IPC"
+            },
+            {
+              "key": "chen2024vbd",
+              "short_name": "VBD",
+              "title": "Vertex Block Descent",
+              "year": "2024",
+              "venue": "ACM Transactions on Graphics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Programmable and differentiable",
+              "paper_url": "https://arxiv.org/abs/2403.06321",
+              "code_url": "https://github.com/AnkaChan/Gaia"
+            },
+            {
+              "key": "nasiriany2024robocasa",
+              "short_name": "RoboCasa",
+              "title": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots",
+              "year": "2024",
+              "venue": "arXiv:2406.02523",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Generated tasks and environments",
+              "paper_url": "https://arxiv.org/abs/2406.02523v1",
+              "code_url": "https://github.com/robocasa/robocasa"
+            },
+            {
+              "key": "jiang2025dexmimicgen",
+              "short_name": "DexMimicGen",
+              "title": "DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning",
+              "year": "2024",
+              "venue": "arXiv:2410.24185",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multiplying demonstrations",
+              "paper_url": "https://arxiv.org/abs/2410.24185v2",
+              "code_url": "https://github.com/NVlabs/dexmimicgen"
+            },
+            {
+              "key": "garrett2024skillmimicgen",
+              "short_name": "SkillMimicGen",
+              "title": "SkillMimicGen: Automated Demonstration Generation for Efficient Skill Learning and Deployment",
+              "year": "2024",
+              "venue": "arXiv:2410.18907",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multiplying demonstrations",
+              "paper_url": "https://arxiv.org/abs/2410.18907v1",
+              "code_url": "https://github.com/isaac-sim/IsaacLab"
+            },
+            {
+              "key": "yang2024unisim",
+              "short_name": "UniSim",
+              "title": "Learning Interactive Real-World Simulators",
+              "year": "2024",
+              "venue": "ICLR",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/c4d66eae503694424123b93ac0fbaf17-Paper-Conference.pdf",
+              "code_url": ""
+            },
+            {
+              "key": "zhu2024irasim",
+              "short_name": "IRASim",
+              "title": "IRASim: A Fine-Grained World Model for Robot Manipulation",
+              "year": "2024",
+              "venue": "arXiv:2406.14540",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "World models",
+              "paper_url": "https://arxiv.org/abs/2406.14540v2",
+              "code_url": "https://github.com/bytedance/IRASim"
+            },
+            {
+              "key": "wu2023objectsdfpp",
+              "short_name": "ObjectSDF++",
+              "title": "ObjectSDF++: Improved Object-Compositional Neural Implicit Surfaces",
+              "year": "2023",
+              "venue": "arXiv:2308.07868",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multi-view and video reconstruction",
+              "paper_url": "https://arxiv.org/abs/2308.07868v2",
+              "code_url": "https://github.com/QianyiWu/objectsdf_plus"
+            },
+            {
+              "key": "kerbl2023gaussian",
+              "short_name": "3D Gaussian Splatting",
+              "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+              "year": "2023",
+              "venue": "ACM Transactions on Graphics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Appearance",
+              "paper_url": "https://arxiv.org/abs/2308.04079",
+              "code_url": "https://github.com/graphdeco-inria/gaussian-splatting"
+            },
+            {
+              "key": "mittal2023orbit",
+              "short_name": "Orbit",
+              "title": "Orbit: A Unified Simulation Framework for Interactive Robot Learning Environments",
+              "year": "2023",
+              "venue": "ICRA",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Throughput engines",
+              "paper_url": "https://arxiv.org/abs/2301.04195",
+              "code_url": "https://github.com/isaac-sim/IsaacLab"
+            },
+            {
+              "key": "wang2024gensim",
+              "short_name": "GenSim",
+              "title": "GenSim: Generating Robotic Simulation Tasks via Large Language Models",
+              "year": "2023",
+              "venue": "arXiv:2310.01361",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Generated tasks and environments",
+              "paper_url": "https://arxiv.org/abs/2310.01361v2",
+              "code_url": "https://github.com/liruiw/GenSim"
+            },
+            {
+              "key": "wang2024robogen",
+              "short_name": "RoboGen",
+              "title": "RoboGen: Towards Unleashing Infinite Data for Automated Robot Learning via Generative Simulation",
+              "year": "2023",
+              "venue": "arXiv:2311.01455",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Generated tasks and environments",
+              "paper_url": "https://arxiv.org/abs/2311.01455v3",
+              "code_url": "https://github.com/Genesis-Embodied-AI/RoboGen"
+            },
+            {
+              "key": "mandlekar2023mimicgen",
+              "short_name": "MimicGen",
+              "title": "MimicGen: A Data Generation System for Scalable Robot Learning using Human Demonstrations",
+              "year": "2023",
+              "venue": "CoRL",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multiplying demonstrations",
+              "paper_url": "https://proceedings.mlr.press/v229/mandlekar23a.html",
+              "code_url": "https://github.com/NVlabs/mimicgen"
+            },
+            {
+              "key": "yu2023rosie",
+              "short_name": "ROSIE",
+              "title": "Scaling Robot Learning with Semantically Imagined Experience",
+              "year": "2023",
+              "venue": "arXiv:2302.11550",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multiplying demonstrations",
+              "paper_url": "https://arxiv.org/abs/2302.11550v1",
+              "code_url": ""
+            },
+            {
+              "key": "chen2023genaug",
+              "short_name": "GenAug",
+              "title": "GenAug: Retargeting behaviors to unseen situations via Generative Augmentation",
+              "year": "2023",
+              "venue": "arXiv:2302.06671",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Multiplying demonstrations",
+              "paper_url": "https://arxiv.org/abs/2302.06671v2",
+              "code_url": "https://github.com/genaug/genaug"
+            },
+            {
+              "key": "lan2022abd",
+              "short_name": "ABD",
+              "title": "Affine Body Dynamics: Fast, Stable and Intersection-Free Simulation of Stiff Materials",
+              "year": "2022",
+              "venue": "ACM Transactions on Graphics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Guaranteed contact",
+              "paper_url": "https://arxiv.org/abs/2201.10022",
+              "code_url": ""
+            },
+            {
+              "key": "macklin2022warp",
+              "short_name": "Warp",
+              "title": "Warp: A High-performance Python Framework for GPU Simulation and Graphics",
+              "year": "2022",
+              "venue": "",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Programmable and differentiable",
+              "paper_url": "https://github.com/NVIDIA/warp",
+              "code_url": "https://github.com/NVIDIA/warp"
+            },
+            {
+              "key": "wei2022coacd",
+              "short_name": "CoACD",
+              "title": "Approximate Convex Decomposition for 3D Meshes with Collision-Aware Concavity and Tree Search",
+              "year": "2022",
+              "venue": "ACM Transactions on Graphics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Collision geometry",
+              "paper_url": "https://arxiv.org/abs/2205.02961",
+              "code_url": "https://github.com/SarahWeiii/CoACD"
+            },
+            {
+              "key": "makoviychuk2021isaacgym",
+              "short_name": "Isaac Gym",
+              "title": "Isaac Gym: High Performance GPU-Based Physics Simulation For Robot Learning",
+              "year": "2021",
+              "venue": "arXiv:2108.10470",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Throughput engines",
+              "paper_url": "https://arxiv.org/abs/2108.10470v2",
+              "code_url": "https://github.com/isaac-sim/IsaacGymEnvs"
+            },
+            {
+              "key": "li2021cipc",
+              "short_name": "C-IPC",
+              "title": "Codimensional Incremental Potential Contact",
+              "year": "2021",
+              "venue": "ACM Transactions on Graphics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Guaranteed contact",
+              "paper_url": "https://doi.org/10.1145/3450626.3459767",
+              "code_url": "https://github.com/ipc-sim/Codim-IPC"
+            },
+            {
+              "key": "li2020ipc",
+              "short_name": "IPC",
+              "title": "Incremental Potential Contact: Intersection- and Inversion-Free, Large-Deformation Dynamics",
+              "year": "2020",
+              "venue": "ACM Transactions on Graphics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Guaranteed contact",
+              "paper_url": "https://doi.org/10.1145/3386569.3392425",
+              "code_url": "https://github.com/ipc-sim/IPC"
+            },
+            {
+              "key": "todorov2012mujoco",
+              "short_name": "MuJoCo",
+              "title": "MuJoCo: A Physics Engine for Model-Based Control",
+              "year": "2012",
+              "venue": "IROS",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Throughput engines",
+              "paper_url": "https://doi.org/10.1109/IROS.2012.6386109",
+              "code_url": "https://github.com/google-deepmind/mujoco"
+            }
+          ]
+        },
+        {
+          "name": "Annotation",
+          "papers": [
+            {
+              "key": "zawalski2025ecot",
+              "short_name": "ECoT",
+              "title": "Robotic Control via Embodied Chain-of-Thought Reasoning",
+              "year": "2025",
+              "venue": "CoRL",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Subgoal, stage, and reasoning",
+              "paper_url": "https://proceedings.mlr.press/v270/zawalski25a.html",
+              "code_url": "https://github.com/MichalZawalski/embodied-CoT"
+            },
+            {
+              "key": "ye2024lapa",
+              "short_name": "LAPA",
+              "title": "Latent Action Pretraining from Videos",
+              "year": "2024",
+              "venue": "arXiv:2410.11758",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Pseudo-actions",
+              "paper_url": "https://arxiv.org/abs/2410.11758v2",
+              "code_url": "https://github.com/LatentActionPretraining/LAPA"
+            },
+            {
+              "key": "duan2024aha",
+              "short_name": "AHA",
+              "title": "AHA: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation",
+              "year": "2024",
+              "venue": "arXiv:2410.00371",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Success, failure, and progress",
+              "paper_url": "https://arxiv.org/abs/2410.00371v1",
+              "code_url": "https://github.com/NVlabs/AHA"
+            },
+            {
+              "key": "sermanet2023robovqa",
+              "short_name": "RoboVQA",
+              "title": "RoboVQA: Multimodal Long-Horizon Reasoning for Robotics",
+              "year": "2023",
+              "venue": "arXiv:2311.00899",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Subgoal, stage, and reasoning",
+              "paper_url": "https://arxiv.org/abs/2311.00899v1",
+              "code_url": "https://github.com/google-deepmind/robovqa"
+            },
+            {
+              "key": "du2023successvqa",
+              "short_name": "SuccessVQA",
+              "title": "Vision-Language Models as Success Detectors",
+              "year": "2023",
+              "venue": "arXiv:2303.07280",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Success, failure, and progress",
+              "paper_url": "https://arxiv.org/abs/2303.07280v1",
+              "code_url": ""
+            },
+            {
+              "key": "liu2023reflect",
+              "short_name": "REFLECT",
+              "title": "REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction",
+              "year": "2023",
+              "venue": "CoRL",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Success, failure, and progress",
+              "paper_url": "https://proceedings.mlr.press/v229/liu23g.html",
+              "code_url": "https://github.com/real-stanford/reflect"
+            },
+            {
+              "key": "xiao2022dial",
+              "short_name": "DIAL",
+              "title": "Robotic Skill Acquisition via Instruction Augmentation with Vision-Language Models",
+              "year": "2022",
+              "venue": "arXiv:2211.11736",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Language and task relabeling",
+              "paper_url": "https://arxiv.org/abs/2211.11736v3",
+              "code_url": ""
+            },
+            {
+              "key": "andrychowicz2017her",
+              "short_name": "HER",
+              "title": "Hindsight Experience Replay",
+              "year": "2017",
+              "venue": "arXiv:1707.01495",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Language and task relabeling",
+              "paper_url": "https://arxiv.org/abs/1707.01495v3",
+              "code_url": "https://github.com/openai/baselines/tree/master/baselines/her"
+            },
+            {
+              "key": "",
+              "short_name": "RoboAnnotatorX",
+              "title": "RoboAnnotatorX",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://roboannotatex.github.io/",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "TREAD",
+              "title": "TREAD",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2606.10918",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "RoboInter",
+              "title": "RoboInter",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2602.09973",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Refinement",
+          "papers": [
+            {
+              "key": "cadene2026lerobot",
+              "short_name": "LeRobot",
+              "title": "LeRobot: An Open-Source Library for End-to-End Robot Learning",
+              "year": "2026",
+              "venue": "arXiv:2602.22818",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Standardization",
+              "paper_url": "https://arxiv.org/abs/2602.22818v1",
+              "code_url": "https://github.com/huggingface/lerobot"
+            },
+            {
+              "key": "hejna2025deminf",
+              "short_name": "DemInf",
+              "title": "Robot Data Curation with Mutual Information Estimators",
+              "year": "2025",
+              "venue": "arXiv:2502.08623",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Mixture and selection",
+              "paper_url": "https://arxiv.org/abs/2502.08623v3",
+              "code_url": "https://github.com/jhejna/demonstration-information"
+            },
+            {
+              "key": "agia2025cupid",
+              "short_name": "CUPID",
+              "title": "CUPID: Curating Data your Robot Loves with Influence Functions",
+              "year": "2025",
+              "venue": "arXiv:2506.19121",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Mixture and selection",
+              "paper_url": "https://arxiv.org/abs/2506.19121v2",
+              "code_url": "https://github.com/agiachris/cupid"
+            },
+            {
+              "key": "dass2025datamil",
+              "short_name": "DataMIL",
+              "title": "DataMIL: Selecting Data for Robot Imitation Learning with Datamodels",
+              "year": "2025",
+              "venue": "arXiv:2505.09603",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Mixture and selection",
+              "paper_url": "https://arxiv.org/abs/2505.09603v2",
+              "code_url": "https://github.com/UT-Austin-RobIn/datamil"
+            },
+            {
+              "key": "hejna2024remix",
+              "short_name": "Re-Mix",
+              "title": "Re-Mix: Optimizing Data Mixtures for Large Scale Imitation Learning",
+              "year": "2024",
+              "venue": "arXiv:2408.14037",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Mixture and selection",
+              "paper_url": "https://arxiv.org/abs/2408.14037v1",
+              "code_url": "https://github.com/jhejna/remix"
+            },
+            {
+              "key": "zhou2024soar",
+              "short_name": "SOAR",
+              "title": "Autonomous Improvement of Instruction Following Skills via Foundation Models",
+              "year": "2024",
+              "venue": "arXiv:2407.20635",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Failure-aware weighting and loops",
+              "paper_url": "https://arxiv.org/abs/2407.20635v2",
+              "code_url": "https://github.com/rail-berkeley/soar"
+            },
+            {
+              "key": "liu2022sirius",
+              "short_name": "Sirius",
+              "title": "Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment",
+              "year": "2022",
+              "venue": "arXiv:2211.08416",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Failure-aware weighting and loops",
+              "paper_url": "https://arxiv.org/abs/2211.08416v3",
+              "code_url": "https://github.com/UT-Austin-RPL/sirius"
+            },
+            {
+              "key": "ramos2021rlds",
+              "short_name": "RLDS",
+              "title": "RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning",
+              "year": "2021",
+              "venue": "arXiv:2111.02767",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Standardization",
+              "paper_url": "https://arxiv.org/abs/2111.02767v1",
+              "code_url": "https://github.com/google-research/rlds"
+            },
+            {
+              "key": "",
+              "short_name": "ATHENA",
+              "title": "ATHENA",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2606.16208",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "SCIZOR",
+              "title": "SCIZOR",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://ut-austin-rpl.github.io/SCIZOR/",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "SiMDex",
+              "title": "SiMDex",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2608.04196",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "RoboDrop",
+              "title": "RoboDrop",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2609.10021",
+              "code_url": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Model",
+      "categories": [
+        {
+          "name": "Architecture",
+          "papers": [
+            {
+              "key": "liang2026robometer",
+              "short_name": "Robometer",
+              "title": "Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons",
+              "year": "2026",
+              "venue": "arXiv:2603.02115",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Architectures for action selection",
+              "paper_url": "https://arxiv.org/abs/2603.02115v2",
+              "code_url": "https://github.com/robometer/robometer"
+            },
+            {
+              "key": "kim2026cosmospolicy",
+              "short_name": "Cosmos Policy",
+              "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+              "year": "2026",
+              "venue": "",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Architectures for action selection",
+              "paper_url": "https://arxiv.org/abs/2601.16163",
+              "code_url": "https://github.com/NVlabs/cosmos-policy"
+            },
+            {
+              "key": "figure2025helix",
+              "short_name": "Helix",
+              "title": "Helix: A Vision-Language-Action Model for Generalist Humanoid Control",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Integrated policies",
+              "paper_url": "https://www.figure.ai/news/helix",
+              "code_url": ""
+            },
+            {
+              "key": "physicalintelligence2025pi05",
+              "short_name": "π0.5",
+              "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+              "year": "2025",
+              "venue": "arXiv:2504.16054",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Hierarchical policies",
+              "paper_url": "https://arxiv.org/abs/2504.16054v1",
+              "code_url": "https://github.com/Physical-Intelligence/openpi"
+            },
+            {
+              "key": "shi2025hirobot",
+              "short_name": "Hi Robot",
+              "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
+              "year": "2025",
+              "venue": "arXiv:2502.19417",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Hierarchical policies",
+              "paper_url": "https://arxiv.org/abs/2502.19417v2",
+              "code_url": ""
+            },
+            {
+              "key": "nvidia2025groot",
+              "short_name": "GR00T N1",
+              "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+              "year": "2025",
+              "venue": "arXiv:2503.14734",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2503.14734v2",
+              "code_url": "https://github.com/NVIDIA/Isaac-GR00T"
+            },
+            {
+              "key": "shukor2025smolvla",
+              "short_name": "SmolVLA",
+              "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2506.01844",
+              "code_url": ""
+            },
+            {
+              "key": "gemini2025gemini15",
+              "short_name": "Gemini Robotics 1.5",
+              "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2510.03342",
+              "code_url": ""
+            },
+            {
+              "key": "cen2025worldvla",
+              "short_name": "WorldVLA",
+              "title": "WorldVLA: Towards Autoregressive Action World Model",
+              "year": "2025",
+              "venue": "arXiv:2506.21539",
+              "tags": [
+                "Mind",
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "World-Action Models (2025–2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2506.21539",
+              "code_url": ""
+            },
+            {
+              "key": "kim2024openvla",
+              "short_name": "OpenVLA",
+              "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+              "year": "2024",
+              "venue": "arXiv:2406.09246",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Integrated policies",
+              "paper_url": "https://arxiv.org/abs/2406.09246v3",
+              "code_url": "https://github.com/openvla/openvla"
+            },
+            {
+              "key": "team2024octo",
+              "short_name": "Octo",
+              "title": "Octo: An Open-Source Generalist Robot Policy",
+              "year": "2024",
+              "venue": "arXiv:2405.12213",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Integrated policies",
+              "paper_url": "https://arxiv.org/abs/2405.12213v2",
+              "code_url": "https://github.com/octo-models/octo"
+            },
+            {
+              "key": "black2024pi0",
+              "short_name": "π0",
+              "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+              "year": "2024",
+              "venue": "arXiv:2410.24164",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Integrated policies",
+              "paper_url": "https://arxiv.org/abs/2410.24164v4",
+              "code_url": "https://github.com/Physical-Intelligence/openpi"
+            },
+            {
+              "key": "zhou2024dinowm",
+              "short_name": "DINO-WM",
+              "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+              "year": "2024",
+              "venue": "arXiv:2411.04983",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Architectures for action selection",
+              "paper_url": "https://arxiv.org/abs/2411.04983v2",
+              "code_url": "https://github.com/gaoyuezhou/dino_wm"
+            },
+            {
+              "key": "li2024cogact",
+              "short_name": "CogACT",
+              "title": "CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation",
+              "year": "2024",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2411.19650",
+              "code_url": ""
+            },
+            {
+              "key": "liu2024rdt",
+              "short_name": "RDT-1B",
+              "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+              "year": "2024",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2410.07864",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "RT-2",
+              "title": "RT-2",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://proceedings.mlr.press/v229/zitkovich23a.html",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Representation",
+          "papers": [
+            {
+              "key": "torne2026mem",
+              "short_name": "MEM",
+              "title": "MEM: Multi-Scale Embodied Memory for Vision Language Action Models",
+              "year": "2026",
+              "venue": "",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Task state",
+              "paper_url": "https://arxiv.org/abs/2603.03596",
+              "code_url": ""
+            },
+            {
+              "key": "huang2026robostream",
+              "short_name": "RoboStream",
+              "title": "RoboStream: Weaving Spatio-Temporal Reasoning with Memory in Vision-Language Models for Robotics",
+              "year": "2026",
+              "venue": "arXiv:2603.12939",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Task state",
+              "paper_url": "https://arxiv.org/abs/2603.12939v2",
+              "code_url": "https://github.com/yu2hi13/RoboStream"
+            },
+            {
+              "key": "huang2026chainvla",
+              "short_name": "ChainVLA",
+              "title": "ChainVLA: Chaining Vision-Language-Action Queries through a Unified Execution State for Long-Horizon Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2608.02326",
+              "tags": [
+                "Mind",
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/html/2608.02326v2",
+              "code_url": ""
+            },
+            {
+              "key": "pertsch2025fast",
+              "short_name": "FAST",
+              "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+              "year": "2025",
+              "venue": "arXiv:2501.09747",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Action encoding",
+              "paper_url": "https://arxiv.org/abs/2501.09747v1",
+              "code_url": "https://huggingface.co/physical-intelligence/fast"
+            },
+            {
+              "key": "nvidia2025groot",
+              "short_name": "GR00T N1",
+              "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+              "year": "2025",
+              "venue": "arXiv:2503.14734",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Action encoding",
+              "paper_url": "https://arxiv.org/abs/2503.14734v2",
+              "code_url": "https://github.com/NVIDIA/Isaac-GR00T"
+            },
+            {
+              "key": "shi2025memoryvla",
+              "short_name": "MemoryVLA",
+              "title": "MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2508.19236",
+              "code_url": ""
+            },
+            {
+              "key": "team2024octo",
+              "short_name": "Octo",
+              "title": "Octo: An Open-Source Generalist Robot Policy",
+              "year": "2024",
+              "venue": "arXiv:2405.12213",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Task state",
+              "paper_url": "https://arxiv.org/abs/2405.12213v2",
+              "code_url": "https://github.com/octo-models/octo"
+            },
+            {
+              "key": "huang2024rekep",
+              "short_name": "ReKep",
+              "title": "ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation",
+              "year": "2024",
+              "venue": "arXiv:2409.01652",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Task grounding",
+              "paper_url": "https://arxiv.org/abs/2409.01652v2",
+              "code_url": "https://github.com/huangwl18/ReKep"
+            },
+            {
+              "key": "huang2023voxposer",
+              "short_name": "VoxPoser",
+              "title": "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
+              "year": "2023",
+              "venue": "arXiv:2307.05973",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Task grounding",
+              "paper_url": "https://arxiv.org/abs/2307.05973v2",
+              "code_url": "https://github.com/huangwl18/VoxPoser"
+            },
+            {
+              "key": "",
+              "short_name": "VQ-BeT",
+              "title": "VQ-BeT",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2403.03181",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "CoT-VLA",
+              "title": "CoT-VLA",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2503.22020",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "PerAct",
+              "title": "PerAct",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://proceedings.mlr.press/v205/shridhar23a.html",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "HPT",
+              "title": "HPT",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2409.20537",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "DP3",
+              "title": "DP3",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2403.03954",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Training",
+          "papers": [
+            {
+              "key": "lee2026roboreward",
+              "short_name": "RoboReward",
+              "title": "RoboReward: General-Purpose Vision-Language Reward Models for Robotics",
+              "year": "2026",
+              "venue": "arXiv:2601.00675",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Outcome learning",
+              "paper_url": "https://arxiv.org/abs/2601.00675v2",
+              "code_url": ""
+            },
+            {
+              "key": "liang2026robometer",
+              "short_name": "Robometer",
+              "title": "Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons",
+              "year": "2026",
+              "venue": "arXiv:2603.02115",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Outcome learning",
+              "paper_url": "https://arxiv.org/abs/2603.02115v2",
+              "code_url": "https://github.com/robometer/robometer"
+            },
+            {
+              "key": "wu2026evta0",
+              "short_name": "eVTA_0",
+              "title": "Demonstration-Free Success-Probability Reward Learning for Generalist Robot Policies",
+              "year": "2026",
+              "venue": "arXiv:2609.33653",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Outcome learning",
+              "paper_url": "https://arxiv.org/abs/2609.33653v1",
+              "code_url": "https://github.com/duowuyms/eVTA0"
+            },
+            {
+              "key": "physicalintelligence2025recap",
+              "short_name": "RECAP",
+              "title": "\\pi^*_0.6: a VLA That Learns From Experience",
+              "year": "2025",
+              "venue": "arXiv:2511.14759",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Outcome learning",
+              "paper_url": "https://arxiv.org/abs/2511.14759v2",
+              "code_url": ""
+            },
+            {
+              "key": "physicalintelligence2025pi05",
+              "short_name": "π0.5",
+              "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+              "year": "2025",
+              "venue": "arXiv:2504.16054",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Capability transfer",
+              "paper_url": "https://arxiv.org/abs/2504.16054v1",
+              "code_url": "https://github.com/Physical-Intelligence/openpi"
+            },
+            {
+              "key": "li2025tsdp",
+              "short_name": "TS-DP",
+              "title": "TS-DP: Reinforcement Speculative Decoding For Temporal Adaptive Diffusion Policy Acceleration",
+              "year": "2025",
+              "venue": "arXiv:2512.15773",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Capability transfer",
+              "paper_url": "https://arxiv.org/abs/2512.15773v1",
+              "code_url": "https://github.com/ChildTang/TS-DP"
+            },
+            {
+              "key": "zhou2024dinowm",
+              "short_name": "DINO-WM",
+              "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+              "year": "2024",
+              "venue": "arXiv:2411.04983",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Outcome learning",
+              "paper_url": "https://arxiv.org/abs/2411.04983v2",
+              "code_url": "https://github.com/gaoyuezhou/dino_wm"
+            },
+            {
+              "key": "luo2024serl",
+              "short_name": "SERL",
+              "title": "SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning",
+              "year": "2024",
+              "venue": "arXiv:2401.16013",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Outcome learning",
+              "paper_url": "https://arxiv.org/abs/2401.16013v4",
+              "code_url": "https://github.com/rail-berkeley/serl"
+            },
+            {
+              "key": "zhao2023act",
+              "short_name": "ACT",
+              "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+              "year": "2023",
+              "venue": "arXiv:2304.13705",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Behavior learning",
+              "paper_url": "https://arxiv.org/abs/2304.13705v1",
+              "code_url": "https://github.com/tonyzhaozh/act"
+            },
+            {
+              "key": "chi2023diffusionpolicy",
+              "short_name": "Diffusion Policy",
+              "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+              "year": "2023",
+              "venue": "arXiv:2303.04137",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Behavior learning",
+              "paper_url": "https://arxiv.org/abs/2303.04137v5",
+              "code_url": "https://github.com/real-stanford/diffusion_policy"
+            },
+            {
+              "key": "",
+              "short_name": "HIL-SERL",
+              "title": "HIL-SERL",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2410.21845",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "ConRFT",
+              "title": "ConRFT",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2502.05450",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Inference",
+          "papers": [
+            {
+              "key": "liang2026robometer",
+              "short_name": "Robometer",
+              "title": "Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons",
+              "year": "2026",
+              "venue": "arXiv:2603.02115",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Candidate selection and budget allocation",
+              "paper_url": "https://arxiv.org/abs/2603.02115v2",
+              "code_url": "https://github.com/robometer/robometer"
+            },
+            {
+              "key": "kim2026cosmospolicy",
+              "short_name": "Cosmos Policy",
+              "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+              "year": "2026",
+              "venue": "",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Candidate selection and budget allocation",
+              "paper_url": "https://arxiv.org/abs/2601.16163",
+              "code_url": "https://github.com/NVlabs/cosmos-policy"
+            },
+            {
+              "key": "huang2026chunktrust",
+              "short_name": "ChunkTrust",
+              "title": "ChunkTrust: Adapting Execution Horizons for Robot Policies with Action-Expert Evidence",
+              "year": "2026",
+              "venue": "arXiv:2609.39754",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/html/2609.39754v2",
+              "code_url": ""
+            },
+            {
+              "key": "ye2026dreamzero",
+              "short_name": "DreamZero",
+              "title": "World Action Models are Zero-shot Policies",
+              "year": "2026",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2602.15922",
+              "code_url": ""
+            },
+            {
+              "key": "kim2025openvlaoft",
+              "short_name": "OpenVLA-OFT",
+              "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+              "year": "2025",
+              "venue": "arXiv:2502.19645",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Action generation",
+              "paper_url": "https://arxiv.org/abs/2502.19645v2",
+              "code_url": "https://github.com/moojink/openvla-oft"
+            },
+            {
+              "key": "black2025rtc",
+              "short_name": "RTC",
+              "title": "Real-Time Execution of Action Chunking Flow Policies",
+              "year": "2025",
+              "venue": "NeurIPS",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Action generation",
+              "paper_url": "https://papers.nips.cc/paper_files/paper/2025/hash/300ccb2187dedd4edcc07f7e76d8e553-Abstract-Conference.html",
+              "code_url": "https://github.com/Physical-Intelligence/real-time-chunking-kinetix"
+            },
+            {
+              "key": "li2025tsdp",
+              "short_name": "TS-DP",
+              "title": "TS-DP: Reinforcement Speculative Decoding For Temporal Adaptive Diffusion Policy Acceleration",
+              "year": "2025",
+              "venue": "arXiv:2512.15773",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Candidate selection and budget allocation",
+              "paper_url": "https://arxiv.org/abs/2512.15773v1",
+              "code_url": "https://github.com/ChildTang/TS-DP"
+            },
+            {
+              "key": "li2025spvla",
+              "short_name": "SP-VLA",
+              "title": "SP-VLA: A Joint Model Scheduling and Token Pruning Approach for VLA Model Acceleration",
+              "year": "2025",
+              "venue": "arXiv:2506.12723",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Candidate selection and budget allocation",
+              "paper_url": "https://arxiv.org/abs/2506.12723v3",
+              "code_url": "https://github.com/ChildTang/SP-VLA"
+            },
+            {
+              "key": "ji2025bac",
+              "short_name": "BAC",
+              "title": "Block-wise Adaptive Caching for Accelerating Diffusion Policy",
+              "year": "2025",
+              "venue": "arXiv:2506.13456",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/html/2506.13456v2",
+              "code_url": ""
+            },
+            {
+              "key": "assran2025vjepa2",
+              "short_name": "V-JEPA 2-AC",
+              "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2506.09985",
+              "code_url": ""
+            },
+            {
+              "key": "huang2024rekep",
+              "short_name": "ReKep",
+              "title": "ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation",
+              "year": "2024",
+              "venue": "arXiv:2409.01652",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Action planning",
+              "paper_url": "https://arxiv.org/abs/2409.01652v2",
+              "code_url": "https://github.com/huangwl18/ReKep"
+            },
+            {
+              "key": "zhou2024dinowm",
+              "short_name": "DINO-WM",
+              "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+              "year": "2024",
+              "venue": "arXiv:2411.04983",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Action planning",
+              "paper_url": "https://arxiv.org/abs/2411.04983v2",
+              "code_url": "https://github.com/gaoyuezhou/dino_wm"
+            },
+            {
+              "key": "kim2024openvla",
+              "short_name": "OpenVLA",
+              "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+              "year": "2024",
+              "venue": "arXiv:2406.09246",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Action generation",
+              "paper_url": "https://arxiv.org/abs/2406.09246v3",
+              "code_url": "https://github.com/openvla/openvla"
+            },
+            {
+              "key": "black2024pi0",
+              "short_name": "π0",
+              "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+              "year": "2024",
+              "venue": "arXiv:2410.24164",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Action generation",
+              "paper_url": "https://arxiv.org/abs/2410.24164v4",
+              "code_url": "https://github.com/Physical-Intelligence/openpi"
+            },
+            {
+              "key": "chi2023diffusionpolicy",
+              "short_name": "Diffusion Policy",
+              "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+              "year": "2023",
+              "venue": "arXiv:2303.04137",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Action generation",
+              "paper_url": "https://arxiv.org/abs/2303.04137v5",
+              "code_url": "https://github.com/real-stanford/diffusion_policy"
+            }
+          ]
+        },
+        {
+          "name": "Adaptation",
+          "papers": [
+            {
+              "key": "wu2026evta0",
+              "short_name": "RLER",
+              "title": "Demonstration-Free Success-Probability Reward Learning for Generalist Robot Policies",
+              "year": "2026",
+              "venue": "arXiv:2609.33653",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Continual adaptation",
+              "paper_url": "https://arxiv.org/abs/2609.33653v1",
+              "code_url": "https://github.com/duowuyms/eVTA0"
+            },
+            {
+              "key": "kim2025openvlaoft",
+              "short_name": "OpenVLA-OFT",
+              "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+              "year": "2025",
+              "venue": "arXiv:2502.19645",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Model fine-tuning",
+              "paper_url": "https://arxiv.org/abs/2502.19645v2",
+              "code_url": "https://github.com/moojink/openvla-oft"
+            },
+            {
+              "key": "physicalintelligence2025recap",
+              "short_name": "RECAP",
+              "title": "\\pi^*_0.6: a VLA That Learns From Experience",
+              "year": "2025",
+              "venue": "arXiv:2511.14759",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Continual adaptation",
+              "paper_url": "https://arxiv.org/abs/2511.14759v2",
+              "code_url": ""
+            },
+            {
+              "key": "team2024octo",
+              "short_name": "Octo",
+              "title": "Octo: An Open-Source Generalist Robot Policy",
+              "year": "2024",
+              "venue": "arXiv:2405.12213",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Model fine-tuning",
+              "paper_url": "https://arxiv.org/abs/2405.12213v2",
+              "code_url": "https://github.com/octo-models/octo"
+            },
+            {
+              "key": "fu2024icrt",
+              "short_name": "ICRT",
+              "title": "In-Context Imitation Learning via Next-Token Prediction",
+              "year": "2024",
+              "venue": "arXiv:2408.15980",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Deployment adaptation",
+              "paper_url": "https://arxiv.org/abs/2408.15980v2",
+              "code_url": "https://github.com/Max-Fu/icrt"
+            },
+            {
+              "key": "huang2023voxposer",
+              "short_name": "VoxPoser",
+              "title": "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
+              "year": "2023",
+              "venue": "arXiv:2307.05973",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Deployment adaptation",
+              "paper_url": "https://arxiv.org/abs/2307.05973v2",
+              "code_url": "https://github.com/huangwl18/VoxPoser"
+            },
+            {
+              "key": "liu2023libero",
+              "short_name": "LIBERO baselines",
+              "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+              "year": "2023",
+              "venue": "arXiv:2306.03310",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Continual adaptation",
+              "paper_url": "https://arxiv.org/abs/2306.03310v2",
+              "code_url": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+            },
+            {
+              "key": "bousmalis2023robocat",
+              "short_name": "RoboCat",
+              "title": "RoboCat: A Self-Improving Generalist Agent for Robotic Manipulation",
+              "year": "2023",
+              "venue": "arXiv:2306.11706",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Continual adaptation",
+              "paper_url": "https://arxiv.org/abs/2306.11706v2",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "TT-VLA",
+              "title": "TT-VLA",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2601.06748",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "TAIL",
+              "title": "TAIL",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2310.05905",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "ReVLA",
+              "title": "ReVLA",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2409.15250",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "X-VLA",
+              "title": "X-VLA",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2510.10274",
+              "code_url": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Harness",
+      "categories": [
+        {
+          "name": "Orchestration",
+          "papers": [
+            {
+              "key": "zhang2026harnessvla",
+              "short_name": "Harness VLA",
+              "title": "Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents",
+              "year": "2026",
+              "venue": "arXiv:2607.08448",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Agentic Harnesses & Coding Agents (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2607.08448",
+              "code_url": ""
+            },
+            {
+              "key": "huang2026roboharness",
+              "short_name": "RoboHarness",
+              "title": "RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning",
+              "year": "2026",
+              "venue": "arXiv:2607.18060",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Agentic Harnesses & Coding Agents (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2607.18060",
+              "code_url": ""
+            },
+            {
+              "key": "jia2026agp",
+              "short_name": "AGP",
+              "title": "Agent as Policy for Robotic Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2609.12541",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Agentic Harnesses & Coding Agents (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2609.12541",
+              "code_url": ""
+            },
+            {
+              "key": "wang2025cobelworld",
+              "short_name": "CoBel-World",
+              "title": "CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration",
+              "year": "2025",
+              "venue": "arXiv:2509.21981",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Task decomposition and capability selection",
+              "paper_url": "https://arxiv.org/abs/2509.21981v1",
+              "code_url": "https://anonymous.4open.science/r/CoBel_World"
+            },
+            {
+              "key": "wu2025catpllm",
+              "short_name": "CATP-LLM",
+              "title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+              "year": "2025",
+              "venue": "ICCV",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Programmatic and graph-based orchestration",
+              "paper_url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Wu_CATP-LLM_Empowering_Large_Language_Models_for_Cost-Aware_Tool_Planning_ICCV_2025_paper.pdf",
+              "code_url": "https://github.com/duowuyms/OpenCATP-LLM"
+            },
+            {
+              "key": "li2025spvla",
+              "short_name": "SP-VLA",
+              "title": "SP-VLA: A Joint Model Scheduling and Token Pruning Approach for VLA Model Acceleration",
+              "year": "2025",
+              "venue": "arXiv:2506.12723",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Feedback and runtime scheduling",
+              "paper_url": "https://arxiv.org/abs/2506.12723v3",
+              "code_url": "https://github.com/ChildTang/SP-VLA"
+            },
+            {
+              "key": "ichter2023saycan",
+              "short_name": "SayCan",
+              "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+              "year": "2023",
+              "venue": "CoRL",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Task decomposition and capability selection",
+              "paper_url": "https://proceedings.mlr.press/v205/ichter23a.html",
+              "code_url": "https://github.com/google-research/google-research/tree/master/saycan"
+            },
+            {
+              "key": "singh2023progprompt",
+              "short_name": "ProgPrompt",
+              "title": "ProgPrompt: Generating Situated Robot Task Plans using Large Language Models",
+              "year": "2023",
+              "venue": "ICRA",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Programmatic and graph-based orchestration",
+              "paper_url": "https://doi.org/10.1109/ICRA48891.2023.10161317",
+              "code_url": "https://github.com/NVlabs/progprompt-vh"
+            },
+            {
+              "key": "liang2023code",
+              "short_name": "Code as Policies",
+              "title": "Code as Policies: Language Model Programs for Embodied Control",
+              "year": "2023",
+              "venue": "ICRA",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://code-as-policies.github.io/",
+              "code_url": "https://github.com/google-research/google-research/tree/master/code_as_policies"
+            },
+            {
+              "key": "",
+              "short_name": "RoCo",
+              "title": "RoCo",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2307.04738",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "SayPlan",
+              "title": "SayPlan",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2307.06135",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "RoboScript",
+              "title": "RoboScript",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2402.14623",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "RoboHarness",
+              "title": "RoboHarness",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2607.18060",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "Inner Monologue",
+              "title": "Inner Monologue",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2207.05608",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "MALMM",
+              "title": "MALMM",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2411.17636",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Context",
+          "papers": [
+            {
+              "key": "huang2026robostream",
+              "short_name": "RoboStream",
+              "title": "RoboStream: Weaving Spatio-Temporal Reasoning with Memory in Vision-Language Models for Robotics",
+              "year": "2026",
+              "venue": "arXiv:2603.12939",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Spatial and temporal scene context",
+              "paper_url": "https://arxiv.org/abs/2603.12939v2",
+              "code_url": "https://github.com/yu2hi13/RoboStream"
+            },
+            {
+              "key": "bao2026roboharevo",
+              "short_name": "RoboHarn-Evo",
+              "title": "RoboHarn-Evo: Evolving Hierarchical Physical Knowledge for Self-Improving Robotic Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2609.37583",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/html/2609.37583v2",
+              "code_url": ""
+            },
+            {
+              "key": "yoneda2024statler",
+              "short_name": "Statler",
+              "title": "Statler: State-Maintaining Language Models for Embodied Reasoning",
+              "year": "2024",
+              "venue": "ICRA",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Symbolic and textual state",
+              "paper_url": "https://arxiv.org/abs/2306.17840v4",
+              "code_url": "https://github.com/ripl/statler"
+            },
+            {
+              "key": "gu2024conceptgraphs",
+              "short_name": "ConceptGraphs",
+              "title": "ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning",
+              "year": "2024",
+              "venue": "ICRA",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Spatial and temporal scene context",
+              "paper_url": "https://concept-graphs.github.io/",
+              "code_url": "https://github.com/concept-graphs/concept-graphs"
+            },
+            {
+              "key": "zha2024droc",
+              "short_name": "DROC",
+              "title": "Distilling and Retrieving Generalizable Knowledge for Robot Manipulation via Language Corrections",
+              "year": "2024",
+              "venue": "ICRA",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Feedback and reusable experience",
+              "paper_url": "https://arxiv.org/abs/2311.10678v2",
+              "code_url": "https://github.com/Stanford-ILIAD/droc"
+            },
+            {
+              "key": "huang2023innermonologue",
+              "short_name": "Inner Monologue",
+              "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+              "year": "2023",
+              "venue": "CoRL",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Feedback and reusable experience",
+              "paper_url": "https://proceedings.mlr.press/v205/huang23c.html",
+              "code_url": ""
+            },
+            {
+              "key": "tenorth2013knowrob",
+              "short_name": "KnowRob",
+              "title": "KnowRob: A Knowledge Processing Infrastructure for Cognition-Enabled Robots",
+              "year": "2013",
+              "venue": "IJRR",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Symbolic and textual state",
+              "paper_url": "https://journals.sagepub.com/doi/10.1177/0278364913481635",
+              "code_url": "https://github.com/knowrob/knowrob"
+            },
+            {
+              "key": "",
+              "short_name": "MemER",
+              "title": "MemER",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2510.20328",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "RoboEXP",
+              "title": "RoboEXP",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2402.15487",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "EmbodiedRAG",
+              "title": "EmbodiedRAG",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2410.23968",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "RoboMemory",
+              "title": "RoboMemory",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2508.01415",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Skills",
+          "papers": [
+            {
+              "key": "chen2026showharness",
+              "short_name": "Show-Harness",
+              "title": "Show-Harness: Just a VLM Agent Can Play Robots",
+              "year": "2026",
+              "venue": "arXiv:2609.10522",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Agentic Harnesses & Coding Agents (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2609.10522",
+              "code_url": ""
+            },
+            {
+              "key": "bagherieh2026amp",
+              "short_name": "AMP1",
+              "title": "On Agentic Manipulation Policies",
+              "year": "2026",
+              "venue": "arXiv:2611.09892",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Agentic Harnesses & Coding Agents (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2611.09892",
+              "code_url": ""
+            },
+            {
+              "key": "fu2026capx",
+              "short_name": "CaP-X",
+              "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2603.22435",
+              "tags": [
+                "Mind",
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Agentic Harnesses & Coding Agents (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2603.22435",
+              "code_url": ""
+            },
+            {
+              "key": "lu2026aspire",
+              "short_name": "ASPIRE",
+              "title": "ASPIRE: Agentic Skills Discovery for Robotics",
+              "year": "2026",
+              "venue": "arXiv:2607.00272",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Agentic Harnesses & Coding Agents (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2607.00272",
+              "code_url": ""
+            },
+            {
+              "key": "shi2025hirobot",
+              "short_name": "Hi Robot",
+              "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
+              "year": "2025",
+              "venue": "arXiv:2502.19417",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Language-conditioned skills",
+              "paper_url": "https://arxiv.org/abs/2502.19417v2",
+              "code_url": ""
+            },
+            {
+              "key": "li2025hamster",
+              "short_name": "HAMSTER",
+              "title": "HAMSTER: Hierarchical Action Models For Open-World Robot Manipulation",
+              "year": "2025",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Spatially grounded skills",
+              "paper_url": "https://arxiv.org/abs/2502.05485",
+              "code_url": "https://github.com/liyi14/HAMSTER_beta"
+            },
+            {
+              "key": "liang2023code",
+              "short_name": "Code as Policies",
+              "title": "Code as Policies: Language Model Programs for Embodied Control",
+              "year": "2023",
+              "venue": "ICRA",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Symbolic and programmatic interfaces",
+              "paper_url": "https://doi.org/10.1109/ICRA48891.2023.10160591",
+              "code_url": "https://github.com/google-research/google-research/tree/master/code_as_policies"
+            },
+            {
+              "key": "huang2023voxposer",
+              "short_name": "VoxPoser",
+              "title": "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
+              "year": "2023",
+              "venue": "arXiv:2307.05973",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Spatially grounded skills",
+              "paper_url": "https://arxiv.org/abs/2307.05973v2",
+              "code_url": "https://github.com/huangwl18/VoxPoser"
+            },
+            {
+              "key": "garrett2020pddlstream",
+              "short_name": "PDDLStream",
+              "title": "PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning",
+              "year": "2020",
+              "venue": "Proceedings of the Internation...",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Symbolic and programmatic interfaces",
+              "paper_url": "https://doi.org/10.1609/icaps.v30i1.6739",
+              "code_url": "https://github.com/caelan/pddlstream"
+            },
+            {
+              "key": "",
+              "short_name": "CoPa",
+              "title": "CoPa",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2403.08248",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "MOKA",
+              "title": "MOKA",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2403.03174",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "OK-Robot",
+              "title": "OK-Robot",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2401.12202",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "PIVOT",
+              "title": "PIVOT",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2402.07872",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Monitoring & Recovery",
+          "papers": [
+            {
+              "key": "zhou2025codeasmonitor",
+              "short_name": "Code-as-Monitor",
+              "title": "Code-as-Monitor: Constraint-aware Visual Programming for Reactive and Proactive Robotic Failure Detection",
+              "year": "2025",
+              "venue": "CVPR",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Constraint and failure monitoring",
+              "paper_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Zhou_Code-as-Monitor_Constraint-aware_Visual_Programming_for_Reactive_and_Proactive_Robotic_Failure_CVPR_2025_paper.pdf",
+              "code_url": ""
+            },
+            {
+              "key": "guo2024doremi",
+              "short_name": "DoReMi",
+              "title": "DoReMi: Grounding Language Model by Detecting and Recovering from Plan-Execution Misalignment",
+              "year": "2024",
+              "venue": "IROS",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Constraint and failure monitoring",
+              "paper_url": "https://arxiv.org/abs/2307.00329v4",
+              "code_url": ""
+            },
+            {
+              "key": "huang2024rekep",
+              "short_name": "ReKep",
+              "title": "ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation",
+              "year": "2024",
+              "venue": "arXiv:2409.01652",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Constraint and failure monitoring",
+              "paper_url": "https://arxiv.org/abs/2409.01652v2",
+              "code_url": "https://github.com/huangwl18/ReKep"
+            },
+            {
+              "key": "du2023successvqa",
+              "short_name": "SuccessVQA",
+              "title": "Vision-Language Models as Success Detectors",
+              "year": "2023",
+              "venue": "arXiv:2303.07280",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Progress and completion verification",
+              "paper_url": "https://arxiv.org/abs/2303.07280v1",
+              "code_url": ""
+            },
+            {
+              "key": "liu2023reflect",
+              "short_name": "REFLECT",
+              "title": "REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction",
+              "year": "2023",
+              "venue": "CoRL",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Recovery and assistance",
+              "paper_url": "https://proceedings.mlr.press/v229/liu23g.html",
+              "code_url": "https://github.com/real-stanford/reflect"
+            },
+            {
+              "key": "ren2023knowno",
+              "short_name": "KnowNo",
+              "title": "Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners",
+              "year": "2023",
+              "venue": "CoRL",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Recovery and assistance",
+              "paper_url": "https://proceedings.mlr.press/v229/ren23a.html",
+              "code_url": "https://github.com/google-research/google-research/tree/master/language_model_uncertainty"
+            },
+            {
+              "key": "",
+              "short_name": "FailSafe",
+              "title": "FailSafe",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2510.01642",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "SAFE",
+              "title": "SAFE",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2506.09937",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "Sentinel",
+              "title": "Sentinel",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2410.04640",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "System",
+          "papers": [
+            {
+              "key": "zheng2026roboecc",
+              "short_name": "RoboECC",
+              "title": "RoboECC: Multi-Factor-Aware Edge-Cloud Collaborative Deployment for VLA Models",
+              "year": "2026",
+              "venue": "arXiv:2603.20711",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Cloud–edge deployment",
+              "paper_url": "https://arxiv.org/abs/2603.20711v2",
+              "code_url": "https://github.com/zhengzihaoPKU/RoboECC"
+            },
+            {
+              "key": "jiang2026rosa",
+              "short_name": "ROSA",
+              "title": "ROSA: A Robotics Foundation Model Serving System for Robot Factories",
+              "year": "2026",
+              "venue": "arXiv:2607.01088",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Shared serving and resource management",
+              "paper_url": "https://arxiv.org/abs/2607.01088v1",
+              "code_url": ""
+            },
+            {
+              "key": "chu2026openrua",
+              "short_name": "OpenRUA",
+              "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+              "year": "2026",
+              "venue": "arXiv:2610.02459",
+              "tags": [
+                "Mind",
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Agentic Harnesses & Coding Agents (2026 Frontier)",
+              "paper_url": "https://arxiv.org/abs/2610.02459",
+              "code_url": ""
+            },
+            {
+              "key": "xie2025skyml",
+              "short_name": "SkyML",
+              "title": "SkyML: A MLaaS Federation Design for Multicloud-Based Multimedia Analytics",
+              "year": "2025",
+              "venue": "IEEE Transactions on Multimedia",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Shared serving and resource management",
+              "paper_url": "https://doi.org/10.1109/TMM.2024.3521768",
+              "code_url": "https://github.com/ShuzhaoXie/Armol"
+            },
+            {
+              "key": "black2025rtc",
+              "short_name": "RTC",
+              "title": "Real-Time Execution of Action Chunking Flow Policies",
+              "year": "2025",
+              "venue": "NeurIPS",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Asynchronous execution and communication",
+              "paper_url": "https://papers.nips.cc/paper_files/paper/2025/hash/300ccb2187dedd4edcc07f7e76d8e553-Abstract-Conference.html",
+              "code_url": "https://github.com/Physical-Intelligence/real-time-chunking-kinetix"
+            },
+            {
+              "key": "luo2025dice",
+              "short_name": "DICE",
+              "title": "DICE: Staleness-Centric Optimizations for Parallel Diffusion MoE Inference",
+              "year": "2025",
+              "venue": "ICCV",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Asynchronous execution and communication",
+              "paper_url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Luo_DICE_Staleness-Centric_Optimizations_for_Parallel_Diffusion_MoE_Inference_ICCV_2025_paper.pdf",
+              "code_url": "https://github.com/Cobalt-27/DICE"
+            },
+            {
+              "key": "luo2025compactfusion",
+              "short_name": "CompactFusion",
+              "title": "Accelerating Parallel Diffusion Model Serving with Residual Compression",
+              "year": "2025",
+              "venue": "NeurIPS",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Asynchronous execution and communication",
+              "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/c1397359f98b2f6b4e6b980dc7e935f8-Abstract-Conference.html",
+              "code_url": "https://github.com/Cobalt-27/CompactFusion"
+            },
+            {
+              "key": "chen2024fogros2ft",
+              "short_name": "FogROS2-FT",
+              "title": "FogROS2-FT: Fault Tolerant Cloud Robotics",
+              "year": "2024",
+              "venue": "IROS",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Runtime reliability",
+              "paper_url": "https://arxiv.org/abs/2412.05408v1",
+              "code_url": "https://github.com/KeplerC/FogROS2-FT"
+            },
+            {
+              "key": "ahn2024autort",
+              "short_name": "AutoRT",
+              "title": "AutoRT: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents",
+              "year": "2024",
+              "venue": "",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2401.12963",
+              "code_url": ""
+            },
+            {
+              "key": "ichnowski2023fogros2",
+              "short_name": "FogROS2",
+              "title": "FogROS2: An Adaptive Platform for Cloud and Fog Robotics Using ROS 2",
+              "year": "2023",
+              "venue": "ICRA",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Cloud–edge deployment",
+              "paper_url": "https://arxiv.org/abs/2205.09778v3",
+              "code_url": "https://github.com/BerkeleyAutomation/FogROS2"
+            },
+            {
+              "key": "macenski2022ros2",
+              "short_name": "ROS 2",
+              "title": "Robot Operating System 2: Design, Architecture, and Uses in the Wild",
+              "year": "2022",
+              "venue": "Science Robotics",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2211.07752",
+              "code_url": ""
+            },
+            {
+              "key": "li2018jalad",
+              "short_name": "JALAD",
+              "title": "JALAD: Joint Accuracy- and Latency-Aware Deep Structure Decoupling for Edge-Cloud Execution",
+              "year": "2018",
+              "venue": "arXiv:1812.10027",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Cloud–edge deployment",
+              "paper_url": "https://arxiv.org/abs/1812.10027",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "CloudGripper",
+              "title": "CloudGripper",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2309.12786",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "XPolicyLab",
+              "title": "XPolicyLab",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2608.09892v3",
+              "code_url": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Evaluation",
+      "categories": [
+        {
+          "name": "Capability Coverage",
+          "papers": [
+            {
+              "key": "fang2026liberocf",
+              "short_name": "LIBERO-CF",
+              "title": "When Vision Overrides Language: Evaluating and Mitigating Counterfactual Failures in VLAs",
+              "year": "2026",
+              "venue": "arXiv:2602.17659",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Goal grounding",
+              "paper_url": "https://arxiv.org/abs/2602.17659v2",
+              "code_url": "https://github.com/yuffish/VLA-CF"
+            },
+            {
+              "key": "tiensmith2026spabench",
+              "short_name": "Spa-Bench",
+              "title": "Spa-Bench: A Real-Robot Benchmark for Spatial Grounding in Vision-Language-Action Models",
+              "year": "2026",
+              "venue": "arXiv:2610.12696",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Goal grounding",
+              "paper_url": "https://arxiv.org/abs/2610.12696v1",
+              "code_url": "https://github.com/justintiensmith/Spa-Bench"
+            },
+            {
+              "key": "wang2026geomind",
+              "short_name": "GeoMIND",
+              "title": "GeoMIND: A Benchmark for Spatial Understanding in Robotic Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2611.12175",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Goal grounding",
+              "paper_url": "https://arxiv.org/abs/2611.12175v1",
+              "code_url": ""
+            },
+            {
+              "key": "dai2026robomme",
+              "short_name": "RoboMME",
+              "title": "RoboMME: Benchmarking and Understanding Memory for Robotic Generalist Policies",
+              "year": "2026",
+              "venue": "arXiv:2603.04639",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Task state",
+              "paper_url": "https://arxiv.org/abs/2603.04639v3",
+              "code_url": "https://github.com/RoboMME/robomme_benchmark"
+            },
+            {
+              "key": "cherepanov2026mikasavla",
+              "short_name": "MIKASA-Robo-VLA",
+              "title": "MIKASA-Robo-VLA: Benchmarking Memory in VLA Models for Long-Horizon Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2610.00604",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Task state",
+              "paper_url": "https://arxiv.org/abs/2610.00604v1",
+              "code_url": "https://github.com/CognitiveAISystems/MIKASA-Robo"
+            },
+            {
+              "key": "yang2026bench2dex",
+              "short_name": "Bench2Dex",
+              "title": "Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands",
+              "year": "2026",
+              "venue": "arXiv:2609.15726",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Physical interaction",
+              "paper_url": "https://arxiv.org/abs/2609.15726v1",
+              "code_url": "https://github.com/Bench2Dex/Bench2Dex"
+            },
+            {
+              "key": "li2026robodyna",
+              "short_name": "RoboDyna",
+              "title": "Benchmarking Robotic Manipulation under Physically Realistic Dynamics",
+              "year": "2026",
+              "venue": "",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Physical interaction",
+              "paper_url": "https://robodyna.github.io/robodyna/paper/robodyna_neurips2026_workshop.pdf",
+              "code_url": "https://github.com/RoboDyna/robodyna"
+            },
+            {
+              "key": "zhang2026liberomax",
+              "short_name": "LIBERO-MAX",
+              "title": "LIBERO-MAX: Do Robot Policies Adapt When the World Changes?",
+              "year": "2026",
+              "venue": "arXiv:2609.36518",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Online adaptation",
+              "paper_url": "https://arxiv.org/abs/2609.36518v1",
+              "code_url": "https://github.com/liberomax/LIBERO-MAX"
+            },
+            {
+              "key": "chen2026embodiedplayground",
+              "short_name": "Embodied Playground",
+              "title": "Embodied Playground: A Long-Horizon Agentic Robotics Benchmark for Physical, Strategic, and Spatial Reasoning",
+              "year": "2026",
+              "venue": "arXiv:2610.27039",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Online adaptation",
+              "paper_url": "https://arxiv.org/abs/2610.27039v1",
+              "code_url": "https://github.com/Winniechen2002/Embodied-Playground"
+            },
+            {
+              "key": "nasiriany2026robocasa365",
+              "short_name": "RoboCasa365",
+              "title": "RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots",
+              "year": "2026",
+              "venue": "arXiv:2603.04356",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2603.04356",
+              "code_url": ""
+            },
+            {
+              "key": "huang2026mind2actworld",
+              "short_name": "Mind2Act World",
+              "title": "Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2611.26444",
+              "tags": [
+                "Mind",
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2611.26444v1",
+              "code_url": "https://github.com/Mind2Act-Benchmark/Mind2Act_World"
+            },
+            {
+              "key": "chen2026rmbench",
+              "short_name": "RMBench",
+              "title": "RMBench: Memory-Dependent Robotic Manipulation Benchmark with Insights into Policy Design",
+              "year": "2026",
+              "venue": "arXiv:2603.01229",
+              "tags": [
+                "Mind",
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2603.01229v4",
+              "code_url": ""
+            },
+            {
+              "key": "chen2026robodojo",
+              "short_name": "RoboDojo",
+              "title": "RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies",
+              "year": "2026",
+              "venue": "arXiv:2607.04434",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2607.04434",
+              "code_url": ""
+            },
+            {
+              "key": "yang2025embodiedbench",
+              "short_name": "EmbodiedBench",
+              "title": "EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents",
+              "year": "2025",
+              "venue": "arXiv:2502.09560",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2502.09560",
+              "code_url": "https://github.com/EmbodiedBench/EmbodiedBench"
+            },
+            {
+              "key": "chen2025robotwin2",
+              "short_name": "RoboTwin 2.0",
+              "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+              "year": "2025",
+              "venue": "arXiv:2506.18088",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2506.18088",
+              "code_url": ""
+            },
+            {
+              "key": "zhang2024vlabench",
+              "short_name": "VLABench",
+              "title": "VLABench: A Large-Scale Benchmark for Language-Conditioned Robotics Manipulation with Long-Horizon Reasoning Tasks",
+              "year": "2024",
+              "venue": "arXiv:2412.18194",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2412.18194",
+              "code_url": ""
+            },
+            {
+              "key": "liu2023libero",
+              "short_name": "LIBERO",
+              "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+              "year": "2023",
+              "venue": "arXiv:2306.03310",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2306.03310v2",
+              "code_url": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+            },
+            {
+              "key": "mees2021calvin",
+              "short_name": "CALVIN",
+              "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+              "year": "2021",
+              "venue": "arXiv:2112.03227",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2112.03227",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Protocols",
+          "papers": [
+            {
+              "key": "wu2026atombench",
+              "short_name": "ATOM-Bench",
+              "title": "ATOM-Bench: A Real-World Benchmark for Atomic Skills and Compositional Generalization in Manipulation Policies",
+              "year": "2026",
+              "venue": "arXiv:2606.16826",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Real-robot protocols",
+              "paper_url": "https://arxiv.org/abs/2606.16826v1",
+              "code_url": ""
+            },
+            {
+              "key": "li2026robodyna",
+              "short_name": "RoboDyna",
+              "title": "Benchmarking Robotic Manipulation under Physically Realistic Dynamics",
+              "year": "2026",
+              "venue": "",
+              "tags": [
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Simulated protocols",
+              "paper_url": "https://robodyna.github.io/robodyna/paper/robodyna_neurips2026_workshop.pdf",
+              "code_url": "https://github.com/RoboDyna/robodyna"
+            },
+            {
+              "key": "chen2026embodiedplayground",
+              "short_name": "Embodied Playground",
+              "title": "Embodied Playground: A Long-Horizon Agentic Robotics Benchmark for Physical, Strategic, and Spatial Reasoning",
+              "year": "2026",
+              "venue": "arXiv:2610.27039",
+              "tags": [
+                "Mind",
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Simulated protocols",
+              "paper_url": "https://arxiv.org/abs/2610.27039v1",
+              "code_url": "https://github.com/Winniechen2002/Embodied-Playground"
+            },
+            {
+              "key": "yang2026robotworld",
+              "short_name": "RobotWorld",
+              "title": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
+              "year": "2026",
+              "venue": "arXiv:2610.10409",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Simulated protocols",
+              "paper_url": "https://arxiv.org/abs/2610.10409v1",
+              "code_url": "https://github.com/robotworldai/robotworld"
+            },
+            {
+              "key": "ruan2026x2real",
+              "short_name": "X2Real",
+              "title": "X2Real: an eXtensive simulation benchmark for real-world generalist policies",
+              "year": "2026",
+              "venue": "arXiv:2609.27449",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Simulated protocols",
+              "paper_url": "https://arxiv.org/abs/2609.27449v2",
+              "code_url": "https://github.com/X-Square-Robot/x2real"
+            },
+            {
+              "key": "huang2026mind2actworld",
+              "short_name": "Mind2Act World",
+              "title": "Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2611.26444",
+              "tags": [
+                "Mind",
+                "Act",
+                "Mind2Act"
+              ],
+              "subgroup": "Simulated protocols",
+              "paper_url": "https://arxiv.org/abs/2611.26444v1",
+              "code_url": "https://github.com/Mind2Act-Benchmark/Mind2Act_World"
+            },
+            {
+              "key": "chen2026manipulationnet",
+              "short_name": "ManipulationNet",
+              "title": "ManipulationNet: An Infrastructure for Benchmarking Real-World Robot Manipulation with Physical Skill Challenges and Embodied Multimodal Reasoning",
+              "year": "2026",
+              "venue": "arXiv:2603.04363",
+              "tags": [
+                "Shared"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2603.04363",
+              "code_url": ""
+            },
+            {
+              "key": "fang2026liberocf",
+              "short_name": "LIBERO-CF",
+              "title": "When Vision Overrides Language: Evaluating and Mitigating Counterfactual Failures in VLAs",
+              "year": "2026",
+              "venue": "arXiv:2602.17659",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2602.17659",
+              "code_url": "https://github.com/yuffish/VLA-CF"
+            },
+            {
+              "key": "zhou2025liberopro",
+              "short_name": "LIBERO-PRO",
+              "title": "LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization",
+              "year": "2025",
+              "venue": "arXiv:2510.03827",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2510.03827",
+              "code_url": ""
+            },
+            {
+              "key": "yakefu2025robochallenge",
+              "short_name": "RoboChallenge",
+              "title": "RoboChallenge: Large-scale Real-robot Evaluation of Embodied Policies",
+              "year": "2025",
+              "venue": "arXiv:2510.17950",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2510.17950",
+              "code_url": ""
+            },
+            {
+              "key": "li2024simpler",
+              "short_name": "SimplerEnv",
+              "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+              "year": "2024",
+              "venue": "arXiv:2405.05941",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2405.05941",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "RoboWM-Bench",
+              "title": "RoboWM-Bench",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2604.19092",
+              "code_url": ""
+            }
+          ]
+        },
+        {
+          "name": "Metrics",
+          "papers": [
+            {
+              "key": "yang2026robotworld",
+              "short_name": "RobotWorld",
+              "title": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
+              "year": "2026",
+              "venue": "arXiv:2610.10409",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Task success",
+              "paper_url": "https://arxiv.org/abs/2610.10409v1",
+              "code_url": "https://github.com/robotworldai/robotworld"
+            },
+            {
+              "key": "jing2026softvtbench",
+              "short_name": "SoftVTBench",
+              "title": "SoftVTBench: A Deformation-Aware Visuo-Tactile Dataset and Benchmark for Deformable-Object Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2608.18701",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Task success",
+              "paper_url": "https://arxiv.org/abs/2608.18701v1",
+              "code_url": "https://github.com/TuojingAI/SoftVTBench"
+            },
+            {
+              "key": "ruan2026x2real",
+              "short_name": "X2Real",
+              "title": "X2Real: an eXtensive simulation benchmark for real-world generalist policies",
+              "year": "2026",
+              "venue": "arXiv:2609.27449",
+              "tags": [
+                "Mind",
+                "Act"
+              ],
+              "subgroup": "Process scoring",
+              "paper_url": "https://arxiv.org/abs/2609.27449v2",
+              "code_url": "https://github.com/X-Square-Robot/x2real"
+            },
+            {
+              "key": "ji2026prmjudge",
+              "short_name": "PRM-as-a-Judge",
+              "title": "PRM-as-a-Judge: A Dense Evaluation Paradigm for Fine-Grained Robotic Auditing",
+              "year": "2026",
+              "venue": "arXiv:2603.21669",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Process scoring",
+              "paper_url": "https://arxiv.org/abs/2603.21669v1",
+              "code_url": "https://github.com/YuyangLiu2003/PRM-as-a-Judge"
+            },
+            {
+              "key": "liu2026prmjudge15",
+              "short_name": "PRM-as-a-Judge 1.5",
+              "title": "PRM-as-a-Judge 1.5: A Toolkit for Robot Process Assessment",
+              "year": "2026",
+              "venue": "arXiv:2608.14284",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Process scoring",
+              "paper_url": "https://arxiv.org/abs/2608.14284v1",
+              "code_url": "https://github.com/YuyangLiu2003/PRM-as-a-Judge"
+            },
+            {
+              "key": "xia2026robo2process",
+              "short_name": "Robo2Process",
+              "title": "Robo2Process: Benchmarking and Learning Process-Aware Understanding in Vision-Language Robotic Manipulation",
+              "year": "2026",
+              "venue": "arXiv:2606.13040",
+              "tags": [
+                "Mind"
+              ],
+              "subgroup": "Process scoring",
+              "paper_url": "https://arxiv.org/abs/2606.13040v4",
+              "code_url": "https://github.com/ProcessBench-2026/RoboProcessBench"
+            },
+            {
+              "key": "yan2026vlafixbench",
+              "short_name": "VLA-FixBench",
+              "title": "Can VLMs Diagnose and Recover from VLA Manipulation Faults?",
+              "year": "2026",
+              "venue": "ICML",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Recovery",
+              "paper_url": "https://proceedings.mlr.press/v306/yan26r.html",
+              "code_url": ""
+            },
+            {
+              "key": "liu2026liberorecover",
+              "short_name": "LIBERO-RECOVER",
+              "title": "LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models",
+              "year": "2026",
+              "venue": "arXiv:2609.05178",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Recovery",
+              "paper_url": "https://arxiv.org/abs/2609.05178v3",
+              "code_url": "https://github.com/liulin815/LIBERO-Recovery"
+            },
+            {
+              "key": "lee2026roboreward",
+              "short_name": "RoboReward",
+              "title": "RoboReward: General-Purpose Vision-Language Reward Models for Robotics",
+              "year": "2026",
+              "venue": "arXiv:2601.00675",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2601.00675",
+              "code_url": ""
+            },
+            {
+              "key": "wang2025roboeval",
+              "short_name": "RoboEval",
+              "title": "RoboEval: Where Robotic Manipulation Meets Structured and Scalable Evaluation",
+              "year": "2025",
+              "venue": "arXiv:2507.00435",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/html/2507.00435v2",
+              "code_url": ""
+            },
+            {
+              "key": "atreya2025roboarena",
+              "short_name": "RoboArena",
+              "title": "RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies",
+              "year": "2025",
+              "venue": "arXiv:2506.18123",
+              "tags": [
+                "Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2506.18123",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "D&A",
+              "title": "D&A",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2611.03622",
+              "code_url": ""
+            },
+            {
+              "key": "",
+              "short_name": "TOPReward",
+              "title": "TOPReward",
+              "year": "",
+              "venue": "",
+              "tags": [
+                "Mind2Act"
+              ],
+              "subgroup": "Additional Landscape Works",
+              "paper_url": "https://arxiv.org/abs/2602.19313",
+              "code_url": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "foundational_works": [
+    {
+      "key": "zhang2026veritas",
+      "short_name": "Visual Verification Enables Inference-time",
+      "title": "Visual Verification Enables Inference-time Steering and Autonomous Policy Improvement",
+      "year": "2026",
+      "venue": "RSS",
+      "tags": [],
+      "paper_url": "https://www.roboticsproceedings.org/rss22/p079.html",
+      "code_url": ""
+    },
+    {
+      "key": "ji2026sparseactiongen",
+      "short_name": "Sparse ActionGen",
+      "title": "Sparse ActionGen: Accelerating Diffusion Policy with Real-time Pruning",
+      "year": "2026",
+      "venue": "arXiv:2601.12894",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2601.12894v2",
+      "code_url": ""
+    },
+    {
+      "key": "xu2025vlacache",
+      "short_name": "VLA-Cache",
+      "title": "VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching",
+      "year": "2025",
+      "venue": "arXiv:2502.02175",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2502.02175v2",
+      "code_url": ""
+    },
+    {
+      "key": "zhu2025uwm",
+      "short_name": "Unified World Models",
+      "title": "Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets",
+      "year": "2025",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2504.02792",
+      "code_url": ""
+    },
+    {
+      "key": "li2025uva",
+      "short_name": "Unified Video Action Model",
+      "title": "Unified Video Action Model",
+      "year": "2025",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2503.00200",
+      "code_url": ""
+    },
+    {
+      "key": "zhang2025upvla",
+      "short_name": "UP-VLA",
+      "title": "UP-VLA: A Unified Understanding and Prediction Model for Embodied Agent",
+      "year": "2025",
+      "venue": "ICML",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v267/zhang25w.html",
+      "code_url": ""
+    },
+    {
+      "key": "baai2025robobrain2",
+      "short_name": "RoboBrain 2.0 Technical Report",
+      "title": "RoboBrain 2.0 Technical Report",
+      "year": "2025",
+      "venue": "arXiv:2507.02029",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2507.02029v5",
+      "code_url": ""
+    },
+    {
+      "key": "lin2025onetwovla",
+      "short_name": "OneTwoVLA",
+      "title": "OneTwoVLA: A Unified Vision-Language-Action Model with Adaptive Reasoning",
+      "year": "2025",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2505.11917",
+      "code_url": ""
+    },
+    {
+      "key": "bi2025motus",
+      "short_name": "Motus",
+      "title": "Motus: A Unified Latent Action World Model",
+      "year": "2025",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2512.13030",
+      "code_url": ""
+    },
+    {
+      "key": "hafner2025dreamerv3",
+      "short_name": "Mastering diverse control tasks through wo",
+      "title": "Mastering diverse control tasks through world models",
+      "year": "2025",
+      "venue": "Nature",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1038/s41586-025-08744-2",
+      "code_url": ""
+    },
+    {
+      "key": "geminirobotics2025",
+      "short_name": "Gemini Robotics",
+      "title": "Gemini Robotics: Bringing AI into the Physical World",
+      "year": "2025",
+      "venue": "arXiv:2503.20020",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2503.20020v1",
+      "code_url": ""
+    },
+    {
+      "key": "jiang2025galaxea",
+      "short_name": "Galaxea Open-World Dataset and G0 Dual-Sys",
+      "title": "Galaxea Open-World Dataset and G0 Dual-System VLA Model",
+      "year": "2025",
+      "venue": "arXiv:2509.00576",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2509.00576v1",
+      "code_url": ""
+    },
+    {
+      "key": "zheng2025flare",
+      "short_name": "FLARE",
+      "title": "FLARE: Robot Learning with Implicit World Modeling",
+      "year": "2025",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2505.15659",
+      "code_url": ""
+    },
+    {
+      "key": "wen2025dexvla",
+      "short_name": "DexVLA",
+      "title": "DexVLA: Vision-Language Model with Plug-In Diffusion Expert for General Robot Control",
+      "year": "2025",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v305/wen25b.html",
+      "code_url": ""
+    },
+    {
+      "key": "zhao2025cotvla",
+      "short_name": "CoT-VLA",
+      "title": "CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models",
+      "year": "2025",
+      "venue": "CVPR",
+      "tags": [],
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_CoT-VLA_Visual_Chain-of-Thought_Reasoning_for_Vision-Language-Action_Models_CVPR_2025_paper.html",
+      "code_url": ""
+    },
+    {
+      "key": "li2024roboflamingo",
+      "short_name": "Vision-Language Foundation Models as Effec",
+      "title": "Vision-Language Foundation Models as Effective Robot Imitators",
+      "year": "2024",
+      "venue": "ICLR",
+      "tags": [],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/71639c317fb0bf398835627b4418693e-Paper-Conference.pdf",
+      "code_url": ""
+    },
+    {
+      "key": "wu2024gr1",
+      "short_name": "Unleashing Large-Scale Video Generative Pr",
+      "title": "Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation",
+      "year": "2024",
+      "venue": "ICLR",
+      "tags": [],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/2c37c5bcef24b9541550261dcd63261b-Paper-Conference.pdf",
+      "code_url": ""
+    },
+    {
+      "key": "wen2024tinyvla",
+      "short_name": "TinyVLA",
+      "title": "TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation",
+      "year": "2024",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2409.12514",
+      "code_url": ""
+    },
+    {
+      "key": "zhou2024robodreamer",
+      "short_name": "RoboDreamer",
+      "title": "RoboDreamer: Learning Compositional World Models for Robot Imagination",
+      "year": "2024",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2404.12377",
+      "code_url": ""
+    },
+    {
+      "key": "goyal2024rvt2",
+      "short_name": "RVT-2",
+      "title": "RVT-2: Learning Precise Manipulation from Few Demonstrations",
+      "year": "2024",
+      "venue": "RSS",
+      "tags": [],
+      "paper_url": "https://doi.org/10.15607/RSS.2024.XX.055",
+      "code_url": ""
+    },
+    {
+      "key": "belkhale2024rth",
+      "short_name": "RT-H",
+      "title": "RT-H: Action Hierarchies using Language",
+      "year": "2024",
+      "venue": "RSS",
+      "tags": [],
+      "paper_url": "https://doi.org/10.15607/RSS.2024.XX.049",
+      "code_url": ""
+    },
+    {
+      "key": "cheang2024gr2",
+      "short_name": "GR-2",
+      "title": "GR-2: A Generative Video-Language-Action Model with Web-Scale Knowledge for Robot Manipulation",
+      "year": "2024",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2410.06158",
+      "code_url": ""
+    },
+    {
+      "key": "ze2024dp3",
+      "short_name": "3D Diffusion Policy",
+      "title": "3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations",
+      "year": "2024",
+      "venue": "RSS",
+      "tags": [],
+      "paper_url": "https://doi.org/10.15607/RSS.2024.XX.067",
+      "code_url": ""
+    },
+    {
+      "key": "ke2024diffuser3d",
+      "short_name": "3D Diffuser Actor",
+      "title": "3D Diffuser Actor: Policy Diffusion with 3D Scene Representations",
+      "year": "2024",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2402.10885",
+      "code_url": ""
+    },
+    {
+      "key": "majumdar2023vc1",
+      "short_name": "Where are we in the search for an Artifici",
+      "title": "Where are we in the search for an Artificial Visual Cortex for Embodied Intelligence?",
+      "year": "2023",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2303.18240",
+      "code_url": ""
+    },
+    {
+      "key": "jiang2023vima",
+      "short_name": "VIMA",
+      "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+      "year": "2023",
+      "venue": "ICML",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "code_url": ""
+    },
+    {
+      "key": "wu2023tidybot",
+      "short_name": "TidyBot",
+      "title": "TidyBot: Personalized Robot Assistance with Large Language Models",
+      "year": "2023",
+      "venue": "IROS",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1109/IROS55552.2023.10341577",
+      "code_url": ""
+    },
+    {
+      "key": "hansen2023tdmpc2",
+      "short_name": "TD-MPC2",
+      "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+      "year": "2023",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2310.16828",
+      "code_url": ""
+    },
+    {
+      "key": "rana2023sayplan",
+      "short_name": "SayPlan",
+      "title": "SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning",
+      "year": "2023",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v229/rana23a.html",
+      "code_url": ""
+    },
+    {
+      "key": "goyal2023rvt",
+      "short_name": "RVT",
+      "title": "RVT: Robotic View Transformer for 3D Object Manipulation",
+      "year": "2023",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v229/goyal23a.html",
+      "code_url": ""
+    },
+    {
+      "key": "zitkovich2023rt2",
+      "short_name": "RT-2",
+      "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      "year": "2023",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v229/zitkovich23a.html",
+      "code_url": ""
+    },
+    {
+      "key": "brohan2023rt1",
+      "short_name": "RT-1",
+      "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+      "year": "2023",
+      "venue": "RSS",
+      "tags": [],
+      "paper_url": "https://doi.org/10.15607/RSS.2023.XIX.025",
+      "code_url": ""
+    },
+    {
+      "key": "nair2023r3m",
+      "short_name": "R3M",
+      "title": "R3M: A Universal Visual Representation for Robot Manipulation",
+      "year": "2023",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v205/nair23a.html",
+      "code_url": ""
+    },
+    {
+      "key": "shridhar2023peract",
+      "short_name": "Perceiver-Actor",
+      "title": "Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation",
+      "year": "2023",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v205/shridhar23a.html",
+      "code_url": ""
+    },
+    {
+      "key": "driess2023palme",
+      "short_name": "PaLM-E",
+      "title": "PaLM-E: An Embodied Multimodal Language Model",
+      "year": "2023",
+      "venue": "ICML",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v202/driess23a.html",
+      "code_url": ""
+    },
+    {
+      "key": "du2023unipi",
+      "short_name": "Learning Universal Policies via Text-Guide",
+      "title": "Learning Universal Policies via Text-Guided Video Generation",
+      "year": "2023",
+      "venue": "NeurIPS",
+      "tags": [],
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/1d5b9233ad716a43be5c0d3023cb82d0-Paper-Conference.pdf",
+      "code_url": ""
+    },
+    {
+      "key": "ma2023eureka",
+      "short_name": "Eureka",
+      "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+      "year": "2023",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2310.12931",
+      "code_url": ""
+    },
+    {
+      "key": "gervet2023act3d",
+      "short_name": "Act3D",
+      "title": "Act3D: 3D Feature Field Transformers for Multi-Task Robotic Manipulation",
+      "year": "2023",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v229/gervet23a.html",
+      "code_url": ""
+    },
+    {
+      "key": "mandlekar2022robomimic",
+      "short_name": "What Matters in Learning from Offline Huma",
+      "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+      "year": "2022",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v164/mandlekar22a.html",
+      "code_url": ""
+    },
+    {
+      "key": "ma2022vip",
+      "short_name": "VIP",
+      "title": "VIP: Towards Universal Visual Reward and Representation via Value-Implicit Pre-Training",
+      "year": "2022",
+      "venue": "",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/2210.00030",
+      "code_url": ""
+    },
+    {
+      "key": "shridhar2022cliport",
+      "short_name": "CLIPort",
+      "title": "CLIPort: What and Where Pathways for Robotic Manipulation",
+      "year": "2022",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v164/shridhar22a.html",
+      "code_url": ""
+    },
+    {
+      "key": "jang2022bcz",
+      "short_name": "BC-Z",
+      "title": "BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning",
+      "year": "2022",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v164/jang22a.html",
+      "code_url": ""
+    },
+    {
+      "key": "reed2022gato",
+      "short_name": "A Generalist Agent",
+      "title": "A Generalist Agent",
+      "year": "2022",
+      "venue": "Transactions on Machine Learni...",
+      "tags": [],
+      "paper_url": "https://openreview.net/forum?id=1ikK0kHjvj",
+      "code_url": ""
+    },
+    {
+      "key": "zeng2021transporter",
+      "short_name": "Transporter Networks",
+      "title": "Transporter Networks: Rearranging the Visual World for Robotic Manipulation",
+      "year": "2021",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v155/zeng21a.html",
+      "code_url": ""
+    },
+    {
+      "key": "johannink2019residual",
+      "short_name": "Residual Reinforcement Learning for Robot ",
+      "title": "Residual Reinforcement Learning for Robot Control",
+      "year": "2019",
+      "venue": "ICRA",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1109/ICRA.2019.8794127",
+      "code_url": ""
+    },
+    {
+      "key": "ebert2018foresight",
+      "short_name": "Visual Foresight",
+      "title": "Visual Foresight: Model-Based Deep Reinforcement Learning for Vision-Based Robotic Control",
+      "year": "2018",
+      "venue": "arXiv:1812.00568",
+      "tags": [],
+      "paper_url": "https://arxiv.org/abs/1812.00568",
+      "code_url": ""
+    },
+    {
+      "key": "kalashnikov2018qtopt",
+      "short_name": "Scalable Deep Reinforcement Learning for V",
+      "title": "Scalable Deep Reinforcement Learning for Vision-Based Robotic Manipulation",
+      "year": "2018",
+      "venue": "CoRL",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v87/kalashnikov18a.html",
+      "code_url": ""
+    },
+    {
+      "key": "levine2016visuomotor",
+      "short_name": "End-to-End Training of Deep Visuomotor Pol",
+      "title": "End-to-End Training of Deep Visuomotor Policies",
+      "year": "2016",
+      "venue": "Journal of Machine Learning Re...",
+      "tags": [],
+      "paper_url": "http://jmlr.org/papers/v17/15-522.html",
+      "code_url": ""
+    },
+    {
+      "key": "toussaint2015lgp",
+      "short_name": "Logic-Geometric Programming",
+      "title": "Logic-Geometric Programming: An Optimization-Based Approach to Combined Task and Motion Planning",
+      "year": "2015",
+      "venue": "Proceedings of the Twenty-Four...",
+      "tags": [],
+      "paper_url": "https://www.ijcai.org/Proceedings/15/Papers/274.pdf",
+      "code_url": ""
+    },
+    {
+      "key": "kaelbling2013belief",
+      "short_name": "Integrated task and motion planning in bel",
+      "title": "Integrated task and motion planning in belief space",
+      "year": "2013",
+      "venue": "IJRR",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1177/0278364913484072",
+      "code_url": ""
+    },
+    {
+      "key": "schulman2013trajopt",
+      "short_name": "Finding Locally Optimal, Collision-Free Tr",
+      "title": "Finding Locally Optimal, Collision-Free Trajectories with Sequential Convex Optimization",
+      "year": "2013",
+      "venue": "RSS",
+      "tags": [],
+      "paper_url": "https://doi.org/10.15607/RSS.2013.IX.031",
+      "code_url": ""
+    },
+    {
+      "key": "kahneman2011thinking",
+      "short_name": "Thinking, Fast and Slow",
+      "title": "Thinking, Fast and Slow",
+      "year": "2011",
+      "venue": "",
+      "tags": [],
+      "paper_url": "",
+      "code_url": ""
+    },
+    {
+      "key": "ross2011dagger",
+      "short_name": "A Reduction of Imitation Learning and Stru",
+      "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "year": "2011",
+      "venue": "Proceedings of the Fourteenth...",
+      "tags": [],
+      "paper_url": "https://proceedings.mlr.press/v15/ross11a.html",
+      "code_url": ""
+    },
+    {
+      "key": "ratliff2009chomp",
+      "short_name": "CHOMP",
+      "title": "CHOMP: Gradient optimization techniques for efficient motion planning",
+      "year": "2009",
+      "venue": "ICRA",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1109/ROBOT.2009.5152817",
+      "code_url": ""
+    },
+    {
+      "key": "chaumette2006servo",
+      "short_name": "Visual servo control. I. Basic approaches",
+      "title": "Visual servo control. I. Basic approaches",
+      "year": "2006",
+      "venue": "IEEE Robotics & Automation Mag...",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1109/MRA.2006.250573",
+      "code_url": ""
+    },
+    {
+      "key": "kuffner2000rrtconnect",
+      "short_name": "RRT-connect",
+      "title": "RRT-connect: An efficient approach to single-query path planning",
+      "year": "2000",
+      "venue": "ICRA",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1109/ROBOT.2000.844730",
+      "code_url": ""
+    },
+    {
+      "key": "kavraki1996prm",
+      "short_name": "Probabilistic roadmaps for path planning i",
+      "title": "Probabilistic roadmaps for path planning in high-dimensional configuration spaces",
+      "year": "1996",
+      "venue": "ICRA",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1109/70.508439",
+      "code_url": ""
+    },
+    {
+      "key": "hogan1985impedance",
+      "short_name": "Impedance Control",
+      "title": "Impedance Control: An Approach to Manipulation: Part III—Applications",
+      "year": "1985",
+      "venue": "IEEE T-RO",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1115/1.3140701",
+      "code_url": ""
+    },
+    {
+      "key": "raibert1981hybrid",
+      "short_name": "Hybrid Position/Force Control of Manipulat",
+      "title": "Hybrid Position/Force Control of Manipulators",
+      "year": "1981",
+      "venue": "IEEE T-RO",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1115/1.3139652",
+      "code_url": ""
+    },
+    {
+      "key": "fikes1971strips",
+      "short_name": "Strips",
+      "title": "Strips: A new approach to the application of theorem proving to problem solving",
+      "year": "1971",
+      "venue": "Artificial Intelligence",
+      "tags": [],
+      "paper_url": "https://doi.org/10.1016/0004-3702(71)90010-5",
+      "code_url": ""
+    }
+  ]
+}
