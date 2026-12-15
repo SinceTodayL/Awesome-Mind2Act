@@ -2,53 +2,48 @@
 
 # Awesome-Mind2Act
 
-### Understanding Mind–Act Coordination in Robotic Manipulation: A Comprehensive Survey
+### From Intent to Outcome: A Survey of Mind–Act Coordination in Robotic Manipulation
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Papers](https://img.shields.io/badge/Papers-323+-0088CC?style=flat-square)](#domains)
-[![Taxonomy](https://img.shields.io/badge/Taxonomy-4%20Domains%20%C2%B7%2017%20Categories-3579B8?style=flat-square)](#overview)
+[![Papers](https://img.shields.io/badge/Papers-347+-0088CC?style=flat-square)](#domains)
+[![Taxonomy](https://img.shields.io/badge/Taxonomy-4%20Domains%20%C2%B7%2012%20Categories-3579B8?style=flat-square)](#overview)
 [![Benchmark](https://img.shields.io/badge/Benchmark-Mind2Act%20World-398F77?style=flat-square)](https://arxiv.org/abs/2611.26444)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-D78C30?style=flat-square)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/License-MIT-526274?style=flat-square)](LICENSE)
 
-A curated, structured reading list covering **323+ works** on **Mind** (task understanding, state maintenance, decision-making), **Act** (physically feasible execution), and **Mind–Act coordination** (closed-loop intent grounding and outcome-driven revision) in robotic manipulation.
+A curated, structured reading list covering **347+ works** (1971–2026) on **Mind** (embodied reasoning), **Act** (physical execution), and **Mind–Act coordination** (closed-loop intent grounding and outcome-driven revision) in robotic manipulation.
 
-*Last updated: 2026-12-08*
+*Last updated: 2026-12-15*
 
 </div>
 
 <p align="center">
-  <img src="assets/mind2act-overview.png" width="96%" alt="Mind2Act Overview: Capability Dimensions and Four Technical Domains"/>
+  <img src="assets/mind2act-overview.png" width="96%" alt="Closed-loop capability framework and four-domain, twelve-category taxonomy of Mind-Act coordination"/>
 </p>
 
 ---
 
 ## Table of Contents
 
-- [Overview & Five Core Findings](#overview)
-- [Literature Landscape](#literature-landscape)
+- [Overview & Five Operational Findings](#overview)
+- [Paradigms, Taxonomy & Corpus Growth](#literature-landscape)
 - [Related Surveys (20)](#related-surveys)
 - [1. Data (107)](#1-data)
   - [1.1 Collection (11)](#11-collection)
   - [1.2 Generation (73)](#12-generation)
-  - [1.3 Annotation (11)](#13-annotation)
-  - [1.4 Refinement (12)](#14-refinement)
-- [2. Model (69)](#2-model)
-  - [2.1 Architecture (16)](#21-architecture)
-  - [2.2 Representation (14)](#22-representation)
-  - [2.3 Training (12)](#23-training)
-  - [2.4 Inference (15)](#24-inference)
-  - [2.5 Adaptation (12)](#25-adaptation)
-- [3. Harness (62)](#3-harness)
-  - [3.1 Orchestration (15)](#31-orchestration)
-  - [3.2 Context (11)](#32-context)
-  - [3.3 Skills (13)](#33-skills)
-  - [3.4 Monitoring & Recovery (9)](#34-monitoring--recovery)
-  - [3.5 System (14)](#35-system)
-- [4. Evaluation (43)](#4-evaluation)
-  - [4.1 Capability Coverage (18)](#41-capability-coverage)
-  - [4.2 Protocols (12)](#42-protocols)
-  - [4.3 Metrics (13)](#43-metrics)
+  - [1.3 Supervision (23)](#13-supervision)
+- [2. Model (67)](#2-model)
+  - [2.1 Architecture & Representation (29)](#21-architecture--representation)
+  - [2.2 Training & Adaptation (22)](#22-training--adaptation)
+  - [2.3 Inference & Selection (16)](#23-inference--selection)
+- [3. Harness (65)](#3-harness)
+  - [3.1 Orchestration & Skills (27)](#31-orchestration--skills)
+  - [3.2 State, Monitoring & Recovery (20)](#32-state-monitoring--recovery)
+  - [3.3 Runtime System (18)](#33-runtime-system)
+- [4. Evaluation (61)](#4-evaluation)
+  - [4.1 Capability Coverage (30)](#41-capability-coverage)
+  - [4.2 Protocols (18)](#42-protocols)
+  - [4.3 Metrics & Evidence Ladder (13)](#43-metrics--evidence-ladder)
 - [5. Foundational Manipulation Classics (60)](#5-foundational-manipulation-classics)
 - [Citation](#citation)
 - [Contributing](#contributing)
@@ -56,31 +51,46 @@ A curated, structured reading list covering **323+ works** on **Mind** (task und
 ---
 
 <a id="overview"></a>
-## Overview & Five Core Findings
+## Overview & Five Operational Findings
 
-Robotic manipulation requires connecting task intent to physically feasible execution and updating subsequent decisions from realized physical outcomes. We organize the field along **three capability dimensions** across **four technical domains (Data, Model, Harness, Evaluation)** and **seventeen categories**:
+Robotic manipulation requires turning task intent into physically feasible actions and revising subsequent decisions from realized physical outcomes. We analyze the field along **three functional capabilities** across **four lifecycle domains (Data, Model, Harness, Evaluation)** and **twelve categories**:
 
 | Capability Tag | Scope |
 | :--- | :--- |
-| 🧠 **Mind** | Task understanding, task-state maintenance, and decision-making |
-| ✋ **Act** | Realizing physical behavior under geometric, kinematic, dynamic, contact, and timing constraints |
-| 🔄 **Mind2Act** | Binding task intent to executable motion and updating later decisions from observed physical outcomes |
+| 🧠 **Mind** | Embodied reasoning that interprets goals, tracks task history, and selects operations |
+| ✋ **Act** | Physical execution under geometric, contact, precision, and timing constraints |
+| 🔄 **Mind2Act** | Closed-loop coordination grounding intent into feasible actions and updating decisions from realized physical outcomes |
 | 🖥️ **Shared** | Cross-cutting simulation, middleware, or serving infrastructure supporting multiple capabilities |
 
-### Five Findings on Mind–Act Coordination
+### Five Operational Findings on Mind–Act Coordination
 
-1. **Mind and Act are capabilities, not fixed modules:** Splitting a slow reasoner from a fast controller puts checks at an explicit interface; monolithic policies carry the same coordination burden inside training data and behavior.
-2. **Isolated gains fail to predict composed execution:** A system strong at high-level reasoning and low-level control on separate benchmarks can still break down when both must interact inside one manipulation task.
-3. **Receiving feedback is not using it:** Feeding instructions or fresh images into a policy proves only input access; verified coordination requires showing that different physical outcomes produce different next decisions.
-4. **Task progress lives in physical state:** Finished trajectories or agent self-reports leave a task incomplete unless the world holds the goal state, and useful recovery fixes errors without erasing prior progress.
-5. **Faster inference does not equal fresher control:** Lower latency improves closed-loop responsiveness only when executed actions reflect recent observations, free from queueing delays and stale action chunks.
+1. **Verify coordination across every capability boundary:** Whether a system separates reasoning from control across a dual-system interface or fuses them inside one policy, verification must test where intent constrains motion and physical outcomes revise decisions.
+2. **Match isolated and composed tasks to test transfer:** Because large robot corpora rarely align episode instructions with subgoal structure, verifying whether stronger reasoners or controllers transfer to composed execution requires paired isolated and composed benchmarks.
+3. **Confirm outcome dependence through counterfactual intervention:** Querying a policy on updated observations establishes input access, whereas confirming closed-loop dependence requires showing that alternative physical outcomes after a shared action yield distinct, state-appropriate next decisions (the **Mind2Act Evidence Ladder**).
+4. **Ground progress and recovery in physical world state:** Task completion holds when physical goal conditions persist after release, and effective recovery restores feasible continuation while preserving prior work and returning failure traces to supervision.
+5. **Deliver fresher observations to executed actions:** Faster model inference strengthens closed-loop control when chunk consistency, adaptive horizons, and asynchronous scheduling ensure outgoing commands reflect fresher physical observations.
 
 ---
 
-## Literature Landscape
+<a id="literature-landscape"></a>
+## Paradigms, Taxonomy & Corpus Growth
+
+### Four Manipulation Paradigms in the Closed Loop
 
 <p align="center">
-  <img src="assets/mind2act-landscape.png" width="96%" alt="Mind2Act Literature Landscape across 4 Domains and 17 Categories"/>
+  <img src="assets/mind2act-paradigms.png" width="96%" alt="Four Manipulation Paradigms Positioned in the Closed Loop"/>
+</p>
+
+### Four-Domain, Twelve-Category Taxonomy
+
+<p align="center">
+  <img src="assets/mind2act-taxonomy.png" width="96%" alt="Mind2Act Four-Domain Twelve-Category Taxonomy Tree"/>
+</p>
+
+### Corpus Growth & Paradigm Trends (2020–2026)
+
+<p align="center">
+  <img src="assets/mind2act-growth.png" width="92%" alt="Annual Corpus Composition and Paradigm Trends 2020-2026"/>
 </p>
 
 ---
@@ -115,7 +125,7 @@ Robotic manipulation requires connecting task intent to physically feasible exec
 <a id="domains"></a>
 ## 1. Data
 
-Experience acquisition, simulation and scene generation, correspondence annotation, and failure/recovery refinement.
+Trajectory and intervention collection, synthetic scene, demonstration, and world-model generation, and structured annotation with mixture supervision.
 
 ### 1.1 Collection
 
@@ -128,10 +138,10 @@ Experience acquisition, simulation and scene generation, correspondence annotati
 | 2024 | **UMI**: Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots *(arXiv:2402.10329)* | ✋ Act | [Paper](https://arxiv.org/abs/2402.10329v3) · [Code](https://github.com/real-stanford/universal_manipulation_interface) |
 | 2024 | **DexCap: Scalable and Portable Mocap Data Collection System for Dexterous Manipulation** *(arXiv:2403.07788)* | ✋ Act | [Paper](https://arxiv.org/abs/2403.07788v2) · [Code](https://github.com/j96w/DexCap) |
 | 2023 | **ALOHA**: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware *(arXiv:2304.13705)* | ✋ Act | [Paper](https://arxiv.org/abs/2304.13705v1) · [Code](https://github.com/tonyzhaozh/act) |
+| 2023 | **BridgeData V2: A Dataset for Robot Learning at Scale** *(CoRL)* | ✋ Act | [Paper](https://arxiv.org/abs/2308.12952) |
 | 2022 | **Sirius**: Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment *(arXiv:2211.08416)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2211.08416v3) · [Code](https://github.com/UT-Austin-RPL/sirius) |
 | 2021 | **Ego4D: Around the World in 3,000 Hours of Egocentric Video** *(arXiv:2110.07058)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2110.07058v3) · [Code](https://github.com/facebookresearch/Ego4d) |
 | 2018 | **HG-DAgger: Interactive Imitation Learning with Human Experts** *(arXiv:1810.02890)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/1810.02890v2) |
-| — | **BridgeData V2** | ✋ Act | [Paper](https://arxiv.org/abs/2308.12952) |
 
 ### 1.2 Generation
 
@@ -141,14 +151,14 @@ Experience acquisition, simulation and scene generation, correspondence annotati
 | 2026 | **SAGE: Scalable Agentic 3D Scene Generation for Embodied AI** *(arXiv:2602.10116)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2602.10116v2) · [Code](https://github.com/NVlabs/sage) |
 | 2026 | **MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction** *(arXiv:2606.14168)* | ✋ Act | [Paper](https://arxiv.org/abs/2606.14168v1) |
 | 2026 | **GIF: Agentic Generation of Interactive and Functional Object Compositions for Robot Learning** *(arXiv:2609.05927)* | ✋ Act | [Paper](https://arxiv.org/abs/2609.05927v2) |
-| 2026 | **\phi-Scene: Physically Grounded Image-to-3D Scene Reconstruction** *(arXiv:2606.21596)* | ✋ Act | [Paper](https://arxiv.org/abs/2606.21596v2) |
+| 2026 | **φ-Scene: Physically Grounded Image-to-3D Scene Reconstruction** *(arXiv:2606.21596)* | ✋ Act | [Paper](https://arxiv.org/abs/2606.21596v2) |
 | 2026 | **REST3D: Reconstructing Physically Stable 3D Scenes from a Single Image** *(arXiv:2605.30338)* | ✋ Act | [Paper](https://arxiv.org/abs/2605.30338v2) · [Code](https://github.com/ShirleyMaxx/REST3D) |
 | 2026 | **SimuScene: Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image** *(arXiv:2606.03994)* | ✋ Act | [Paper](https://arxiv.org/abs/2606.03994v1) |
 | 2026 | **VIGA**: Vision-as-Inverse-Graphics Agent via Interleaved Multimodal Reasoning *(arXiv:2601.11109)* | ✋ Act | [Paper](https://arxiv.org/abs/2601.11109v3) · [Code](https://github.com/Fugtemypt123/VIGA) |
 | 2026 | **Lumera**: Engine-Native Editable 3D World Reconstruction with Objects and Lighting *(arXiv:2607.20889)* | ✋ Act | [Paper](https://arxiv.org/abs/2607.20889v1) |
 | 2026 | **CoDimRecon: Agentic Reconstruction of Sim-Ready 3D Scenes with Deformable Curves, Surfaces, and Volumes** *(arXiv:2609.36024)* | ✋ Act | [Paper](https://arxiv.org/abs/2609.36024v3) |
 | 2026 | **SimRecon: SimReady Compositional Scene Reconstruction from Real Videos** *(arXiv:2603.02133)* | ✋ Act | [Paper](https://arxiv.org/abs/2603.02133v2) · [Code](https://github.com/xiac20/SimRecon) |
-| 2026 | **Repl\allowbreak icateAnyScene**: ReplicateAnyScene: Zero-Shot Video-to-3D Composition via Textual-Visual-Spatial Alignment *(arXiv:2604.10789)* | ✋ Act | [Paper](https://arxiv.org/abs/2604.10789v1) · [Code](https://github.com/xiac20/ReplicateAnyScene) |
+| 2026 | **ReplicateAnyScene: Zero-Shot Video-to-3D Composition via Textual-Visual-Spatial Alignment** *(arXiv:2604.10789)* | ✋ Act | [Paper](https://arxiv.org/abs/2604.10789v1) · [Code](https://github.com/xiac20/ReplicateAnyScene) |
 | 2026 | **FIRE3D: Feed-forward Interactive 3D Scene Reconstruction Within A Minute** *(arXiv:2609.08848)* | ✋ Act | [Paper](https://arxiv.org/abs/2609.08848v2) · [Code](https://github.com/xiahongchi/Fire3D) |
 | 2026 | **Lucida: Parse, Generate, and Place for Composable Real-to-Sim Scene Modeling** *(arXiv:2608.30821)* | ✋ Act | [Paper](https://arxiv.org/abs/2608.30821v1) |
 | 2026 | **MesonGS++: Post-training Compression of 3D Gaussian Splatting with Hyperparameter Searching** *(arXiv:2604.26799)* | 🖥️ Shared | [Paper](https://arxiv.org/abs/2604.26799v2) · [Code](https://github.com/mmlab-sigs/mesongs_plus) |
@@ -172,7 +182,7 @@ Experience acquisition, simulation and scene generation, correspondence annotati
 | 2025 | **MuJoCo Warp**: MuJoCo Warp (MJWarp) | 🖥️ Shared | [Paper](https://github.com/google-deepmind/mujoco_warp) · [Code](https://github.com/google-deepmind/mujoco_warp) |
 | 2025 | **RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation** *(arXiv:2506.18088)* | ✋ Act | [Paper](https://arxiv.org/abs/2506.18088v2) · [Code](https://github.com/RoboTwin-Platform/RoboTwin) |
 | 2025 | **DemoGen: Synthetic Demonstration Generation for Data-Efficient Visuomotor Policy Learning** *(arXiv:2502.16932)* | ✋ Act | [Paper](https://arxiv.org/abs/2502.16932v1) · [Code](https://github.com/TEA-Lab/DemoGen) |
-| 2025 | **Real\allowbreak 2Render2Real**: Real2Render2Real: Scaling Robot Data Without Dynamics Simulation or Robot Hardware *(arXiv:2505.09601)* | ✋ Act | [Paper](https://arxiv.org/abs/2505.09601v1) · [Code](https://github.com/uynitsuj/real2render2real) |
+| 2025 | **Real2Render2Real: Scaling Robot Data Without Dynamics Simulation or Robot Hardware** *(arXiv:2505.09601)* | ✋ Act | [Paper](https://arxiv.org/abs/2505.09601v1) · [Code](https://github.com/uynitsuj/real2render2real) |
 | 2025 | **IGen: Scalable Data Generation for Robot Learning from Open-World Images** *(arXiv:2512.01773)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2512.01773v2) |
 | 2025 | **Ctrl-World: A Controllable Generative World Model for Robot Manipulation** *(arXiv:2510.10125)* | ✋ Act | [Paper](https://arxiv.org/abs/2510.10125v3) · [Code](https://github.com/Robert-gyj/Ctrl-World) |
 | 2025 | **Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation** *(arXiv:2508.05635)* | ✋ Act | [Paper](https://arxiv.org/abs/2508.05635v3) · [Code](https://github.com/AgiBotTech/Genie-Envisioner-V1) |
@@ -211,34 +221,29 @@ Experience acquisition, simulation and scene generation, correspondence annotati
 | 2020 | **IPC**: Incremental Potential Contact: Intersection- and Inversion-Free, Large-Deformation Dynamics *(ACM Transactions on Graphics)* | 🖥️ Shared | [Paper](https://doi.org/10.1145/3386569.3392425) · [Code](https://github.com/ipc-sim/IPC) |
 | 2012 | **MuJoCo: A Physics Engine for Model-Based Control** *(IROS)* | 🖥️ Shared | [Paper](https://doi.org/10.1109/IROS.2012.6386109) · [Code](https://github.com/google-deepmind/mujoco) |
 
-### 1.3 Annotation
-
-| Year | Work & Title | Focus | Links |
-| :---: | :--- | :--- | :---: |
-| 2025 | **ECoT**: Robotic Control via Embodied Chain-of-Thought Reasoning *(CoRL)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://proceedings.mlr.press/v270/zawalski25a.html) · [Code](https://github.com/MichalZawalski/embodied-CoT) |
-| 2024 | **LAPA**: Latent Action Pretraining from Videos *(arXiv:2410.11758)* | ✋ Act | [Paper](https://arxiv.org/abs/2410.11758v2) · [Code](https://github.com/LatentActionPretraining/LAPA) |
-| 2024 | **AHA: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation** *(arXiv:2410.00371)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2410.00371v1) · [Code](https://github.com/NVlabs/AHA) |
-| 2023 | **RoboVQA: Multimodal Long-Horizon Reasoning for Robotics** *(arXiv:2311.00899)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2311.00899v1) · [Code](https://github.com/google-deepmind/robovqa) |
-| 2023 | **SuccessVQA**: Vision-Language Models as Success Detectors *(arXiv:2303.07280)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2303.07280v1) |
-| 2023 | **REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction** *(CoRL)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://proceedings.mlr.press/v229/liu23g.html) · [Code](https://github.com/real-stanford/reflect) |
-| 2022 | **DIAL**: Robotic Skill Acquisition via Instruction Augmentation with Vision-Language Models *(arXiv:2211.11736)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2211.11736v3) |
-| 2017 | **HER**: Hindsight Experience Replay *(arXiv:1707.01495)* | 🧠 Mind | [Paper](https://arxiv.org/abs/1707.01495v3) · [Code](https://github.com/openai/baselines/tree/master/baselines/her) |
-| — | **RoboAnnotatorX** | 🧠 Mind | [Paper](https://roboannotatex.github.io/) |
-| — | **TREAD** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2606.10918) |
-| — | **RoboInter** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2602.09973) |
-
-### 1.4 Refinement
+### 1.3 Supervision
 
 | Year | Work & Title | Focus | Links |
 | :---: | :--- | :--- | :---: |
 | 2026 | **LeRobot: An Open-Source Library for End-to-End Robot Learning** *(arXiv:2602.22818)* | 🖥️ Shared | [Paper](https://arxiv.org/abs/2602.22818v1) · [Code](https://github.com/huggingface/lerobot) |
+| 2025 | **ECoT**: Robotic Control via Embodied Chain-of-Thought Reasoning *(CoRL)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://proceedings.mlr.press/v270/zawalski25a.html) · [Code](https://github.com/MichalZawalski/embodied-CoT) |
 | 2025 | **DemInf**: Robot Data Curation with Mutual Information Estimators *(arXiv:2502.08623)* | ✋ Act | [Paper](https://arxiv.org/abs/2502.08623v3) · [Code](https://github.com/jhejna/demonstration-information) |
 | 2025 | **CUPID: Curating Data your Robot Loves with Influence Functions** *(arXiv:2506.19121)* | ✋ Act | [Paper](https://arxiv.org/abs/2506.19121v2) · [Code](https://github.com/agiachris/cupid) |
 | 2025 | **DataMIL: Selecting Data for Robot Imitation Learning with Datamodels** *(arXiv:2505.09603)* | ✋ Act | [Paper](https://arxiv.org/abs/2505.09603v2) · [Code](https://github.com/UT-Austin-RobIn/datamil) |
+| 2024 | **LAPA**: Latent Action Pretraining from Videos *(arXiv:2410.11758)* | ✋ Act | [Paper](https://arxiv.org/abs/2410.11758v2) · [Code](https://github.com/LatentActionPretraining/LAPA) |
+| 2024 | **AHA: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation** *(arXiv:2410.00371)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2410.00371v1) · [Code](https://github.com/NVlabs/AHA) |
 | 2024 | **Re-Mix: Optimizing Data Mixtures for Large Scale Imitation Learning** *(arXiv:2408.14037)* | ✋ Act | [Paper](https://arxiv.org/abs/2408.14037v1) · [Code](https://github.com/jhejna/remix) |
 | 2024 | **SOAR**: Autonomous Improvement of Instruction Following Skills via Foundation Models *(arXiv:2407.20635)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2407.20635v2) · [Code](https://github.com/rail-berkeley/soar) |
+| 2023 | **RoboVQA: Multimodal Long-Horizon Reasoning for Robotics** *(arXiv:2311.00899)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2311.00899v1) · [Code](https://github.com/google-deepmind/robovqa) |
+| 2023 | **SuccessVQA**: Vision-Language Models as Success Detectors *(arXiv:2303.07280)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2303.07280v1) |
+| 2023 | **REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction** *(CoRL)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://proceedings.mlr.press/v229/liu23g.html) · [Code](https://github.com/real-stanford/reflect) |
+| 2022 | **DIAL**: Robotic Skill Acquisition via Instruction Augmentation with Vision-Language Models *(arXiv:2211.11736)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2211.11736v3) |
 | 2022 | **Sirius**: Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment *(arXiv:2211.08416)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2211.08416v3) · [Code](https://github.com/UT-Austin-RPL/sirius) |
 | 2021 | **RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning** *(arXiv:2111.02767)* | 🖥️ Shared | [Paper](https://arxiv.org/abs/2111.02767v1) · [Code](https://github.com/google-research/rlds) |
+| 2017 | **HER**: Hindsight Experience Replay *(arXiv:1707.01495)* | 🧠 Mind | [Paper](https://arxiv.org/abs/1707.01495v3) · [Code](https://github.com/openai/baselines/tree/master/baselines/her) |
+| — | **RoboAnnotatorX** | 🧠 Mind | [Paper](https://roboannotatex.github.io/) |
+| — | **TREAD** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2606.10918) |
+| — | **RoboInter** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2602.09973) |
 | — | **ATHENA** | ✋ Act | [Paper](https://arxiv.org/abs/2606.16208) |
 | — | **SCIZOR** | ✋ Act | [Paper](https://ut-austin-rpl.github.io/SCIZOR/) |
 | — | **SiMDex** | ✋ Act | [Paper](https://arxiv.org/abs/2608.04196) |
@@ -248,14 +253,17 @@ Experience acquisition, simulation and scene generation, correspondence annotati
 
 ## 2. Model
 
-Policy architectures, task and spatial representations, outcome-aware training, real-time inference, and adaptation.
+Architectures and state/action representations, demonstration/outcome training and adaptation, and real-time inference and rollout selection.
 
-### 2.1 Architecture
+### 2.1 Architecture & Representation
 
 | Year | Work & Title | Focus | Links |
 | :---: | :--- | :--- | :---: |
 | 2026 | **Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons** *(arXiv:2603.02115)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2603.02115v2) · [Code](https://github.com/robometer/robometer) |
 | 2026 | **Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning** | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2601.16163) · [Code](https://github.com/NVlabs/cosmos-policy) |
+| 2026 | **MEM: Multi-Scale Embodied Memory for Vision Language Action Models** | 🧠 Mind | [Paper](https://arxiv.org/abs/2603.03596) |
+| 2026 | **RoboStream: Weaving Spatio-Temporal Reasoning with Memory in Vision-Language Models for Robotics** *(arXiv:2603.12939)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2603.12939v2) · [Code](https://github.com/yu2hi13/RoboStream) |
+| 2026 | **ChainVLA: Chaining Vision-Language-Action Queries through a Unified Execution State for Long-Horizon Manipulation** *(arXiv:2608.02326)* | 🧠 Mind · ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/html/2608.02326v2) |
 | 2025 | **Helix: A Vision-Language-Action Model for Generalist Humanoid Control** | 🧠 Mind · ✋ Act | [Paper](https://www.figure.ai/news/helix) |
 | 2025 | **π0.5: a Vision-Language-Action Model with Open-World Generalization** *(arXiv:2504.16054)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2504.16054v1) · [Code](https://github.com/Physical-Intelligence/openpi) |
 | 2025 | **Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models** *(arXiv:2502.19417)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2502.19417v2) |
@@ -263,51 +271,52 @@ Policy architectures, task and spatial representations, outcome-aware training, 
 | 2025 | **SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2506.01844) |
 | 2025 | **Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer** | 🧠 Mind · ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2510.03342) |
 | 2025 | **WorldVLA: Towards Autoregressive Action World Model** *(arXiv:2506.21539)* | 🧠 Mind · ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2506.21539) |
+| 2025 | **FAST: Efficient Action Tokenization for Vision-Language-Action Models** *(arXiv:2501.09747)* | ✋ Act | [Paper](https://arxiv.org/abs/2501.09747v1) · [Code](https://huggingface.co/physical-intelligence/fast) |
+| 2025 | **MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2508.19236) |
 | 2024 | **OpenVLA: An Open-Source Vision-Language-Action Model** *(arXiv:2406.09246)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2406.09246v3) · [Code](https://github.com/openvla/openvla) |
-| 2024 | **Octo: An Open-Source Generalist Robot Policy** *(arXiv:2405.12213)* | ✋ Act | [Paper](https://arxiv.org/abs/2405.12213v2) · [Code](https://github.com/octo-models/octo) |
+| 2024 | **Octo: An Open-Source Generalist Robot Policy** *(arXiv:2405.12213)* | ✋ Act · 🧠 Mind | [Paper](https://arxiv.org/abs/2405.12213v2) · [Code](https://github.com/octo-models/octo) |
 | 2024 | **π0: A Vision-Language-Action Flow Model for General Robot Control** *(arXiv:2410.24164)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2410.24164v4) · [Code](https://github.com/Physical-Intelligence/openpi) |
 | 2024 | **DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning** *(arXiv:2411.04983)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2411.04983v2) · [Code](https://github.com/gaoyuezhou/dino_wm) |
 | 2024 | **CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2411.19650) |
 | 2024 | **RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2410.07864) |
-| — | **RT-2** | 🧠 Mind · ✋ Act | [Paper](https://proceedings.mlr.press/v229/zitkovich23a.html) |
-
-### 2.2 Representation
-
-| Year | Work & Title | Focus | Links |
-| :---: | :--- | :--- | :---: |
-| 2026 | **MEM: Multi-Scale Embodied Memory for Vision Language Action Models** | 🧠 Mind | [Paper](https://arxiv.org/abs/2603.03596) |
-| 2026 | **RoboStream: Weaving Spatio-Temporal Reasoning with Memory in Vision-Language Models for Robotics** *(arXiv:2603.12939)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2603.12939v2) · [Code](https://github.com/yu2hi13/RoboStream) |
-| 2026 | **ChainVLA: Chaining Vision-Language-Action Queries through a Unified Execution State for Long-Horizon Manipulation** *(arXiv:2608.02326)* | 🧠 Mind · ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/html/2608.02326v2) |
-| 2025 | **FAST: Efficient Action Tokenization for Vision-Language-Action Models** *(arXiv:2501.09747)* | ✋ Act | [Paper](https://arxiv.org/abs/2501.09747v1) · [Code](https://huggingface.co/physical-intelligence/fast) |
-| 2025 | **GR00T N1: An Open Foundation Model for Generalist Humanoid Robots** *(arXiv:2503.14734)* | ✋ Act | [Paper](https://arxiv.org/abs/2503.14734v2) · [Code](https://github.com/NVIDIA/Isaac-GR00T) |
-| 2025 | **MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2508.19236) |
-| 2024 | **Octo: An Open-Source Generalist Robot Policy** *(arXiv:2405.12213)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2405.12213v2) · [Code](https://github.com/octo-models/octo) |
 | 2024 | **ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation** *(arXiv:2409.01652)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2409.01652v2) · [Code](https://github.com/huangwl18/ReKep) |
+| 2024 | **HiRT: Enhancing Robotic Control with Hierarchical Robot Transformers** *(arXiv:2410.05273)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2410.05273) |
 | 2023 | **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models** *(arXiv:2307.05973)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2307.05973v2) · [Code](https://github.com/huangwl18/VoxPoser) |
+| — | **RT-2** | 🧠 Mind · ✋ Act | [Paper](https://proceedings.mlr.press/v229/zitkovich23a.html) |
 | — | **VQ-BeT** | ✋ Act | [Paper](https://arxiv.org/abs/2403.03181) |
 | — | **CoT-VLA** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2503.22020) |
 | — | **PerAct** | ✋ Act | [Paper](https://proceedings.mlr.press/v205/shridhar23a.html) |
 | — | **HPT** | ✋ Act | [Paper](https://arxiv.org/abs/2409.20537) |
 | — | **DP3** | ✋ Act | [Paper](https://arxiv.org/abs/2403.03954) |
 
-### 2.3 Training
+### 2.2 Training & Adaptation
 
 | Year | Work & Title | Focus | Links |
 | :---: | :--- | :--- | :---: |
 | 2026 | **RoboReward: General-Purpose Vision-Language Reward Models for Robotics** *(arXiv:2601.00675)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2601.00675v2) |
 | 2026 | **Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons** *(arXiv:2603.02115)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2603.02115v2) · [Code](https://github.com/robometer/robometer) |
 | 2026 | **eVTA_0**: Demonstration-Free Success-Probability Reward Learning for Generalist Robot Policies *(arXiv:2609.33653)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2609.33653v1) · [Code](https://github.com/duowuyms/eVTA0) |
-| 2025 | **RECAP**: \pi^*_0.6: a VLA That Learns From Experience *(arXiv:2511.14759)* | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2511.14759v2) |
+| 2025 | **RECAP**: π*0.6: a VLA That Learns From Experience *(arXiv:2511.14759)* | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2511.14759v2) |
 | 2025 | **π0.5: a Vision-Language-Action Model with Open-World Generalization** *(arXiv:2504.16054)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2504.16054v1) · [Code](https://github.com/Physical-Intelligence/openpi) |
 | 2025 | **TS-DP: Reinforcement Speculative Decoding For Temporal Adaptive Diffusion Policy Acceleration** *(arXiv:2512.15773)* | ✋ Act | [Paper](https://arxiv.org/abs/2512.15773v1) · [Code](https://github.com/ChildTang/TS-DP) |
+| 2025 | **OpenVLA-OFT**: Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success *(arXiv:2502.19645)* | ✋ Act | [Paper](https://arxiv.org/abs/2502.19645v2) · [Code](https://github.com/moojink/openvla-oft) |
 | 2024 | **DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning** *(arXiv:2411.04983)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2411.04983v2) · [Code](https://github.com/gaoyuezhou/dino_wm) |
 | 2024 | **SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning** *(arXiv:2401.16013)* | ✋ Act | [Paper](https://arxiv.org/abs/2401.16013v4) · [Code](https://github.com/rail-berkeley/serl) |
+| 2024 | **Octo: An Open-Source Generalist Robot Policy** *(arXiv:2405.12213)* | ✋ Act | [Paper](https://arxiv.org/abs/2405.12213v2) · [Code](https://github.com/octo-models/octo) |
+| 2024 | **ICRT**: In-Context Imitation Learning via Next-Token Prediction *(arXiv:2408.15980)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2408.15980v2) · [Code](https://github.com/Max-Fu/icrt) |
 | 2023 | **ACT**: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware *(arXiv:2304.13705)* | ✋ Act | [Paper](https://arxiv.org/abs/2304.13705v1) · [Code](https://github.com/tonyzhaozh/act) |
 | 2023 | **Diffusion Policy: Visuomotor Policy Learning via Action Diffusion** *(arXiv:2303.04137)* | ✋ Act | [Paper](https://arxiv.org/abs/2303.04137v5) · [Code](https://github.com/real-stanford/diffusion_policy) |
+| 2023 | **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models** *(arXiv:2307.05973)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2307.05973v2) · [Code](https://github.com/huangwl18/VoxPoser) |
+| 2023 | **LIBERO baselines**: LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning *(arXiv:2306.03310)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2306.03310v2) · [Code](https://github.com/Lifelong-Robot-Learning/LIBERO) |
+| 2023 | **RoboCat: A Self-Improving Generalist Agent for Robotic Manipulation** *(arXiv:2306.11706)* | ✋ Act | [Paper](https://arxiv.org/abs/2306.11706v2) |
 | — | **HIL-SERL** | ✋ Act | [Paper](https://arxiv.org/abs/2410.21845) |
 | — | **ConRFT** | ✋ Act | [Paper](https://arxiv.org/abs/2502.05450) |
+| — | **TT-VLA** | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2601.06748) |
+| — | **TAIL** | ✋ Act | [Paper](https://arxiv.org/abs/2310.05905) |
+| — | **ReVLA** | ✋ Act | [Paper](https://arxiv.org/abs/2409.15250) |
+| — | **X-VLA** | ✋ Act | [Paper](https://arxiv.org/abs/2510.10274) |
 
-### 2.4 Inference
+### 2.3 Inference & Selection
 
 | Year | Work & Title | Focus | Links |
 | :---: | :--- | :--- | :---: |
@@ -315,6 +324,7 @@ Policy architectures, task and spatial representations, outcome-aware training, 
 | 2026 | **Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning** | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2601.16163) · [Code](https://github.com/NVlabs/cosmos-policy) |
 | 2026 | **ChunkTrust: Adapting Execution Horizons for Robot Policies with Action-Expert Evidence** *(arXiv:2609.39754)* | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/html/2609.39754v2) |
 | 2026 | **DreamZero**: World Action Models are Zero-shot Policies | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2602.15922) |
+| 2026 | **Test-time Sparsity**: Test-time Sparsity for Extreme Fast Action Diffusion *(arXiv:2605.13316)* | ✋ Act | [Paper](https://arxiv.org/abs/2605.13316) |
 | 2025 | **OpenVLA-OFT**: Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success *(arXiv:2502.19645)* | ✋ Act | [Paper](https://arxiv.org/abs/2502.19645v2) · [Code](https://github.com/moojink/openvla-oft) |
 | 2025 | **RTC**: Real-Time Execution of Action Chunking Flow Policies *(NeurIPS)* | ✋ Act | [Paper](https://papers.nips.cc/paper_files/paper/2025/hash/300ccb2187dedd4edcc07f7e76d8e553-Abstract-Conference.html) · [Code](https://github.com/Physical-Intelligence/real-time-chunking-kinetix) |
 | 2025 | **TS-DP: Reinforcement Speculative Decoding For Temporal Adaptive Diffusion Policy Acceleration** *(arXiv:2512.15773)* | ✋ Act | [Paper](https://arxiv.org/abs/2512.15773v1) · [Code](https://github.com/ChildTang/TS-DP) |
@@ -327,98 +337,70 @@ Policy architectures, task and spatial representations, outcome-aware training, 
 | 2024 | **π0: A Vision-Language-Action Flow Model for General Robot Control** *(arXiv:2410.24164)* | ✋ Act | [Paper](https://arxiv.org/abs/2410.24164v4) · [Code](https://github.com/Physical-Intelligence/openpi) |
 | 2023 | **Diffusion Policy: Visuomotor Policy Learning via Action Diffusion** *(arXiv:2303.04137)* | ✋ Act | [Paper](https://arxiv.org/abs/2303.04137v5) · [Code](https://github.com/real-stanford/diffusion_policy) |
 
-### 2.5 Adaptation
-
-| Year | Work & Title | Focus | Links |
-| :---: | :--- | :--- | :---: |
-| 2026 | **RLER**: Demonstration-Free Success-Probability Reward Learning for Generalist Robot Policies *(arXiv:2609.33653)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2609.33653v1) · [Code](https://github.com/duowuyms/eVTA0) |
-| 2025 | **OpenVLA-OFT**: Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success *(arXiv:2502.19645)* | ✋ Act | [Paper](https://arxiv.org/abs/2502.19645v2) · [Code](https://github.com/moojink/openvla-oft) |
-| 2025 | **RECAP**: \pi^*_0.6: a VLA That Learns From Experience *(arXiv:2511.14759)* | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2511.14759v2) |
-| 2024 | **Octo: An Open-Source Generalist Robot Policy** *(arXiv:2405.12213)* | ✋ Act | [Paper](https://arxiv.org/abs/2405.12213v2) · [Code](https://github.com/octo-models/octo) |
-| 2024 | **ICRT**: In-Context Imitation Learning via Next-Token Prediction *(arXiv:2408.15980)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2408.15980v2) · [Code](https://github.com/Max-Fu/icrt) |
-| 2023 | **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models** *(arXiv:2307.05973)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2307.05973v2) · [Code](https://github.com/huangwl18/VoxPoser) |
-| 2023 | **LIBERO baselines**: LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning *(arXiv:2306.03310)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2306.03310v2) · [Code](https://github.com/Lifelong-Robot-Learning/LIBERO) |
-| 2023 | **RoboCat: A Self-Improving Generalist Agent for Robotic Manipulation** *(arXiv:2306.11706)* | ✋ Act | [Paper](https://arxiv.org/abs/2306.11706v2) |
-| — | **TT-VLA** | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2601.06748) |
-| — | **TAIL** | ✋ Act | [Paper](https://arxiv.org/abs/2310.05905) |
-| — | **ReVLA** | ✋ Act | [Paper](https://arxiv.org/abs/2409.15250) |
-| — | **X-VLA** | ✋ Act | [Paper](https://arxiv.org/abs/2510.10274) |
-
 ---
 
 ## 3. Harness
 
-Runtime orchestration, persistent context and memory, skill contracts, monitoring and recovery, and serving systems.
+Capability orchestration and skill contracts, external state tracking with monitoring and recovery, and runtime serving systems.
 
-### 3.1 Orchestration
+### 3.1 Orchestration & Skills
 
 | Year | Work & Title | Focus | Links |
 | :---: | :--- | :--- | :---: |
 | 2026 | **Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents** *(arXiv:2607.08448)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2607.08448) |
 | 2026 | **RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning** *(arXiv:2607.18060)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2607.18060) |
 | 2026 | **AGP**: Agent as Policy for Robotic Manipulation *(arXiv:2609.12541)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2609.12541) |
+| 2026 | **Show-Harness: Just a VLM Agent Can Play Robots** *(arXiv:2609.10522)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2609.10522) |
+| 2026 | **AMP1**: On Agentic Manipulation Policies *(arXiv:2611.09892)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2611.09892) |
+| 2026 | **CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation** *(arXiv:2603.22435)* | 🧠 Mind · ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2603.22435) |
+| 2026 | **ASPIRE: Agentic Skills Discovery for Robotics** *(arXiv:2607.00272)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2607.00272) |
 | 2025 | **CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration** *(arXiv:2509.21981)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2509.21981v1) · [Code](https://anonymous.4open.science/r/CoBel_World) |
 | 2025 | **CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning** *(ICCV)* | 🖥️ Shared | [Paper](https://openaccess.thecvf.com/content/ICCV2025/papers/Wu_CATP-LLM_Empowering_Large_Language_Models_for_Cost-Aware_Tool_Planning_ICCV_2025_paper.pdf) · [Code](https://github.com/duowuyms/OpenCATP-LLM) |
 | 2025 | **SP-VLA: A Joint Model Scheduling and Token Pruning Approach for VLA Model Acceleration** *(arXiv:2506.12723)* | ✋ Act | [Paper](https://arxiv.org/abs/2506.12723v3) · [Code](https://github.com/ChildTang/SP-VLA) |
+| 2025 | **Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models** *(arXiv:2502.19417)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2502.19417v2) |
+| 2025 | **HAMSTER: Hierarchical Action Models For Open-World Robot Manipulation** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2502.05485) · [Code](https://github.com/liyi14/HAMSTER_beta) |
 | 2023 | **SayCan**: Do As I Can, Not As I Say: Grounding Language in Robotic Affordances *(CoRL)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://proceedings.mlr.press/v205/ichter23a.html) · [Code](https://github.com/google-research/google-research/tree/master/saycan) |
 | 2023 | **ProgPrompt: Generating Situated Robot Task Plans using Large Language Models** *(ICRA)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://doi.org/10.1109/ICRA48891.2023.10161317) · [Code](https://github.com/NVlabs/progprompt-vh) |
-| 2023 | **Code as Policies: Language Model Programs for Embodied Control** *(ICRA)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://code-as-policies.github.io/) · [Code](https://github.com/google-research/google-research/tree/master/code_as_policies) |
+| 2023 | **Code as Policies: Language Model Programs for Embodied Control** *(ICRA)* | 🧠 Mind · 🔄 Mind2Act · ✋ Act | [Paper](https://code-as-policies.github.io/) · [Code](https://github.com/google-research/google-research/tree/master/code_as_policies) |
+| 2023 | **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models** *(arXiv:2307.05973)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2307.05973v2) · [Code](https://github.com/huangwl18/VoxPoser) |
+| 2020 | **PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning** *(Proceedings of the Internation...)* | 🧠 Mind · ✋ Act | [Paper](https://doi.org/10.1609/icaps.v30i1.6739) · [Code](https://github.com/caelan/pddlstream) |
 | — | **RoCo** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2307.04738) |
 | — | **SayPlan** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2307.06135) |
 | — | **RoboScript** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2402.14623) |
 | — | **RoboHarness** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2607.18060) |
 | — | **Inner Monologue** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2207.05608) |
 | — | **MALMM** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2411.17636) |
-
-### 3.2 Context
-
-| Year | Work & Title | Focus | Links |
-| :---: | :--- | :--- | :---: |
-| 2026 | **RoboStream: Weaving Spatio-Temporal Reasoning with Memory in Vision-Language Models for Robotics** *(arXiv:2603.12939)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2603.12939v2) · [Code](https://github.com/yu2hi13/RoboStream) |
-| 2026 | **RoboHarn-Evo: Evolving Hierarchical Physical Knowledge for Self-Improving Robotic Manipulation** *(arXiv:2609.37583)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/html/2609.37583v2) |
-| 2024 | **Statler: State-Maintaining Language Models for Embodied Reasoning** *(ICRA)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2306.17840v4) · [Code](https://github.com/ripl/statler) |
-| 2024 | **ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning** *(ICRA)* | 🧠 Mind | [Paper](https://concept-graphs.github.io/) · [Code](https://github.com/concept-graphs/concept-graphs) |
-| 2024 | **DROC**: Distilling and Retrieving Generalizable Knowledge for Robot Manipulation via Language Corrections *(ICRA)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2311.10678v2) · [Code](https://github.com/Stanford-ILIAD/droc) |
-| 2023 | **Inner Monologue: Embodied Reasoning through Planning with Language Models** *(CoRL)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://proceedings.mlr.press/v205/huang23c.html) |
-| 2013 | **KnowRob: A Knowledge Processing Infrastructure for Cognition-Enabled Robots** *(IJRR)* | 🧠 Mind | [Paper](https://journals.sagepub.com/doi/10.1177/0278364913481635) · [Code](https://github.com/knowrob/knowrob) |
-| — | **MemER** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2510.20328) |
-| — | **RoboEXP** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2402.15487) |
-| — | **EmbodiedRAG** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2410.23968) |
-| — | **RoboMemory** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2508.01415) |
-
-### 3.3 Skills
-
-| Year | Work & Title | Focus | Links |
-| :---: | :--- | :--- | :---: |
-| 2026 | **Show-Harness: Just a VLM Agent Can Play Robots** *(arXiv:2609.10522)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2609.10522) |
-| 2026 | **AMP1**: On Agentic Manipulation Policies *(arXiv:2611.09892)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2611.09892) |
-| 2026 | **CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation** *(arXiv:2603.22435)* | 🧠 Mind · ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2603.22435) |
-| 2026 | **ASPIRE: Agentic Skills Discovery for Robotics** *(arXiv:2607.00272)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2607.00272) |
-| 2025 | **Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models** *(arXiv:2502.19417)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2502.19417v2) |
-| 2025 | **HAMSTER: Hierarchical Action Models For Open-World Robot Manipulation** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2502.05485) · [Code](https://github.com/liyi14/HAMSTER_beta) |
-| 2023 | **Code as Policies: Language Model Programs for Embodied Control** *(ICRA)* | 🧠 Mind · ✋ Act | [Paper](https://doi.org/10.1109/ICRA48891.2023.10160591) · [Code](https://github.com/google-research/google-research/tree/master/code_as_policies) |
-| 2023 | **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models** *(arXiv:2307.05973)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2307.05973v2) · [Code](https://github.com/huangwl18/VoxPoser) |
-| 2020 | **PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning** *(Proceedings of the Internation...)* | 🧠 Mind · ✋ Act | [Paper](https://doi.org/10.1609/icaps.v30i1.6739) · [Code](https://github.com/caelan/pddlstream) |
 | — | **CoPa** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2403.08248) |
 | — | **MOKA** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2403.03174) |
 | — | **OK-Robot** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2401.12202) |
 | — | **PIVOT** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2402.07872) |
 
-### 3.4 Monitoring & Recovery
+### 3.2 State, Monitoring & Recovery
 
 | Year | Work & Title | Focus | Links |
 | :---: | :--- | :--- | :---: |
+| 2026 | **RoboStream: Weaving Spatio-Temporal Reasoning with Memory in Vision-Language Models for Robotics** *(arXiv:2603.12939)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2603.12939v2) · [Code](https://github.com/yu2hi13/RoboStream) |
+| 2026 | **RoboHarn-Evo: Evolving Hierarchical Physical Knowledge for Self-Improving Robotic Manipulation** *(arXiv:2609.37583)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/html/2609.37583v2) |
 | 2025 | **Code-as-Monitor: Constraint-aware Visual Programming for Reactive and Proactive Robotic Failure Detection** *(CVPR)* | 🔄 Mind2Act | [Paper](https://openaccess.thecvf.com/content/CVPR2025/papers/Zhou_Code-as-Monitor_Constraint-aware_Visual_Programming_for_Reactive_and_Proactive_Robotic_Failure_CVPR_2025_paper.pdf) |
+| 2024 | **Statler: State-Maintaining Language Models for Embodied Reasoning** *(ICRA)* | 🧠 Mind | [Paper](https://arxiv.org/abs/2306.17840v4) · [Code](https://github.com/ripl/statler) |
+| 2024 | **ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning** *(ICRA)* | 🧠 Mind | [Paper](https://concept-graphs.github.io/) · [Code](https://github.com/concept-graphs/concept-graphs) |
+| 2024 | **DROC**: Distilling and Retrieving Generalizable Knowledge for Robot Manipulation via Language Corrections *(ICRA)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2311.10678v2) · [Code](https://github.com/Stanford-ILIAD/droc) |
 | 2024 | **DoReMi: Grounding Language Model by Detecting and Recovering from Plan-Execution Misalignment** *(IROS)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2307.00329v4) |
 | 2024 | **ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation** *(arXiv:2409.01652)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2409.01652v2) · [Code](https://github.com/huangwl18/ReKep) |
+| 2023 | **Inner Monologue: Embodied Reasoning through Planning with Language Models** *(CoRL)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://proceedings.mlr.press/v205/huang23c.html) |
 | 2023 | **SuccessVQA**: Vision-Language Models as Success Detectors *(arXiv:2303.07280)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2303.07280v1) |
 | 2023 | **REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction** *(CoRL)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://proceedings.mlr.press/v229/liu23g.html) · [Code](https://github.com/real-stanford/reflect) |
 | 2023 | **KnowNo**: Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners *(CoRL)* | 🧠 Mind | [Paper](https://proceedings.mlr.press/v229/ren23a.html) · [Code](https://github.com/google-research/google-research/tree/master/language_model_uncertainty) |
+| 2013 | **KnowRob: A Knowledge Processing Infrastructure for Cognition-Enabled Robots** *(IJRR)* | 🧠 Mind | [Paper](https://journals.sagepub.com/doi/10.1177/0278364913481635) · [Code](https://github.com/knowrob/knowrob) |
+| — | **MemER** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2510.20328) |
+| — | **RoboEXP** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2402.15487) |
+| — | **EmbodiedRAG** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2410.23968) |
+| — | **RoboMemory** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2508.01415) |
 | — | **FailSafe** | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2510.01642) |
 | — | **SAFE** | ✋ Act | [Paper](https://arxiv.org/abs/2506.09937) |
 | — | **Sentinel** | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2410.04640) |
 
-### 3.5 System
+### 3.3 Runtime System
 
 | Year | Work & Title | Focus | Links |
 | :---: | :--- | :--- | :---: |
@@ -431,8 +413,12 @@ Runtime orchestration, persistent context and memory, skill contracts, monitorin
 | 2025 | **CompactFusion**: Accelerating Parallel Diffusion Model Serving with Residual Compression *(NeurIPS)* | 🖥️ Shared | [Paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c1397359f98b2f6b4e6b980dc7e935f8-Abstract-Conference.html) · [Code](https://github.com/Cobalt-27/CompactFusion) |
 | 2024 | **FogROS2-FT: Fault Tolerant Cloud Robotics** *(IROS)* | 🖥️ Shared | [Paper](https://arxiv.org/abs/2412.05408v1) · [Code](https://github.com/KeplerC/FogROS2-FT) |
 | 2024 | **AutoRT: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents** | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2401.12963) |
+| 2024 | **JointConfig**: Adaptive Joint Configuration Optimization for Collaborative Inference in Edge-Cloud Systems *(Science China Information Sciences)* | 🖥️ Shared | [Paper](https://link.springer.com/article/10.1007/s11432-023-3957-4) |
 | 2023 | **FogROS2: An Adaptive Platform for Cloud and Fog Robotics Using ROS 2** *(ICRA)* | 🖥️ Shared | [Paper](https://arxiv.org/abs/2205.09778v3) · [Code](https://github.com/BerkeleyAutomation/FogROS2) |
+| 2023 | **JAVP: Joint-Aware Video Processing with Edge-Cloud Collaboration for DNN Inference** *(ACM MM)* | 🖥️ Shared | [Paper](https://pages.mmlab.top/publications/mm23-JAVP.pdf) |
 | 2022 | **ROS 2**: Robot Operating System 2: Design, Architecture, and Uses in the Wild *(Science Robotics)* | 🖥️ Shared | [Paper](https://arxiv.org/abs/2211.07752) |
+| 2022 | **ARMOL**: Cost Effective MLaaS Federation: A Combinatorial Reinforcement Learning Approach *(IEEE INFOCOM)* | 🖥️ Shared | [Paper](https://doi.org/10.1109/INFOCOM48880.2022.9796701) |
+| 2021 | **A2**: Joint Model and Data Adaptation for Cloud Inference Serving *(IEEE RTSS)* | 🖥️ Shared | [Paper](https://hub.hku.hk/handle/10722/317992) |
 | 2018 | **JALAD: Joint Accuracy- and Latency-Aware Deep Structure Decoupling for Edge-Cloud Execution** *(arXiv:1812.10027)* | 🖥️ Shared | [Paper](https://arxiv.org/abs/1812.10027) |
 | — | **CloudGripper** | 🖥️ Shared | [Paper](https://arxiv.org/abs/2309.12786) |
 | — | **XPolicyLab** | 🖥️ Shared | [Paper](https://arxiv.org/abs/2608.09892v3) |
@@ -441,7 +427,7 @@ Runtime orchestration, persistent context and memory, skill contracts, monitorin
 
 ## 4. Evaluation
 
-Capability coverage suites, dynamic and asynchronous protocols, progress and recovery metrics, and closed-loop evidence.
+Capability coverage suites, dynamic and counterfactual protocols, and progress/recovery metrics anchored by the Mind2Act Evidence Ladder.
 
 ### 4.1 Capability Coverage
 
@@ -460,11 +446,23 @@ Capability coverage suites, dynamic and asynchronous protocols, progress and rec
 | 2026 | **Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation** *(arXiv:2611.26444)* | 🧠 Mind · ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2611.26444v1) · [Code](https://github.com/Mind2Act-Benchmark/Mind2Act_World) |
 | 2026 | **RMBench: Memory-Dependent Robotic Manipulation Benchmark with Insights into Policy Design** *(arXiv:2603.01229)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2603.01229v4) |
 | 2026 | **RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies** *(arXiv:2607.04434)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2607.04434) |
+| 2026 | **RoboColiseum**: Frontier LLMs Enter the World of Robotics: A Cross-Model Evaluation on RoboColiseum *(arXiv:2610.27865)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2610.27865) |
+| 2026 | **IMBench: A Benchmark for Intuitive Robotic Manipulation** *(arXiv:2607.15641)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2607.15641) |
+| 2026 | **LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models** *(CVPR)* | 🔄 Mind2Act | [Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.html) |
+| 2026 | **EBench: Elemental Diagnosis of Generalist Mobile Manipulation Policies** *(arXiv:2606.18239)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2606.18239) |
+| 2026 | **LongBench: Evaluating Robotic Manipulation Policies on Real-World Long-Horizon Tasks** *(arXiv:2604.16788)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2604.16788) |
+| 2026 | **RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies** *(arXiv:2604.09860)* | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2604.09860) |
+| 2026 | **Embodied First Exam: An Agentic Robotics Benchmark for Coding Agents** *(Benchmark)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://www.embodied-first-exam.ai) |
 | 2025 | **EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents** *(arXiv:2502.09560)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2502.09560) · [Code](https://github.com/EmbodiedBench/EmbodiedBench) |
 | 2025 | **RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation** *(arXiv:2506.18088)* | ✋ Act | [Paper](https://arxiv.org/abs/2506.18088) |
+| 2025 | **MoDeSuite: Robot Learning Task Suite for Benchmarking Mobile Manipulation with Deformable Objects** *(arXiv:2507.21796)* | ✋ Act | [Paper](https://arxiv.org/abs/2507.21796) |
+| 2025 | **GENMANIP: LLM-driven Simulation for Generalizable Instruction-Following Manipulation** *(arXiv:2506.10966)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2506.10966) |
+| 2025 | **RoboCerebra: A Large-scale Benchmark for Long-horizon Robotic Manipulation Evaluation** *(arXiv:2506.06677)* | 🧠 Mind · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2506.06677) |
 | 2024 | **VLABench: A Large-Scale Benchmark for Language-Conditioned Robotics Manipulation with Long-Horizon Reasoning Tasks** *(arXiv:2412.18194)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2412.18194) |
+| 2024 | **BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation** *(arXiv:2403.09227)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2403.09227) |
 | 2023 | **LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning** *(arXiv:2306.03310)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2306.03310v2) · [Code](https://github.com/Lifelong-Robot-Learning/LIBERO) |
 | 2021 | **CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks** *(arXiv:2112.03227)* | 🧠 Mind · ✋ Act | [Paper](https://arxiv.org/abs/2112.03227) |
+| 2019 | **RLBench: The Robot Learning Benchmark & Learning Environment** *(RA-L)* | ✋ Act | [Paper](https://arxiv.org/abs/1909.12271) |
 
 ### 4.2 Protocols
 
@@ -478,12 +476,18 @@ Capability coverage suites, dynamic and asynchronous protocols, progress and rec
 | 2026 | **Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation** *(arXiv:2611.26444)* | 🧠 Mind · ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2611.26444v1) · [Code](https://github.com/Mind2Act-Benchmark/Mind2Act_World) |
 | 2026 | **ManipulationNet: An Infrastructure for Benchmarking Real-World Robot Manipulation with Physical Skill Challenges and Embodied Multimodal Reasoning** *(arXiv:2603.04363)* | 🖥️ Shared | [Paper](https://arxiv.org/abs/2603.04363) |
 | 2026 | **LIBERO-CF**: When Vision Overrides Language: Evaluating and Mitigating Counterfactual Failures in VLAs *(arXiv:2602.17659)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2602.17659) · [Code](https://github.com/yuffish/VLA-CF) |
+| 2026 | **Faster and Better?**: Faster and Better? Benchmark Bugs and Design Limitations Distort the Evaluation of Vision-Language-Action Acceleration *(arXiv:2609.37771)* | 🖥️ Shared · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2609.37771) |
+| 2026 | **PhAIL: A Real-Robot VLA Benchmark and Distributional Methodology** *(arXiv:2605.29710)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2605.29710) |
+| 2026 | **Colosseum V2: Benchmarking Generalization for Vision-Language-Action Models** *(arXiv:2605.27759)* | ✋ Act · 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2605.27759) |
+| 2026 | **VLA-REPLICA: A Low-Cost, Reproducible Benchmark for Real-World Evaluation of Vision-Language-Action Models** *(arXiv:2605.20774)* | ✋ Act | [Paper](https://arxiv.org/abs/2605.20774) |
 | 2025 | **LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization** *(arXiv:2510.03827)* | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2510.03827) |
 | 2025 | **RoboChallenge: Large-scale Real-robot Evaluation of Embodied Policies** *(arXiv:2510.17950)* | ✋ Act | [Paper](https://arxiv.org/abs/2510.17950) |
+| 2025 | **REALM: A Real-to-Sim Validated Benchmark for Generalization in Robotic Manipulation** *(arXiv:2512.19562)* | ✋ Act | [Paper](https://arxiv.org/abs/2512.19562) |
 | 2024 | **SimplerEnv**: Evaluating Real-World Robot Manipulation Policies in Simulation *(arXiv:2405.05941)* | ✋ Act | [Paper](https://arxiv.org/abs/2405.05941) |
+| 2024 | **THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation** *(RSS)* | ✋ Act | [Paper](https://arxiv.org/abs/2402.08191) |
 | — | **RoboWM-Bench** | 🔄 Mind2Act | [Paper](https://arxiv.org/abs/2604.19092) |
 
-### 4.3 Metrics
+### 4.3 Metrics & Evidence Ladder
 
 | Year | Work & Title | Focus | Links |
 | :---: | :--- | :--- | :---: |
@@ -505,7 +509,7 @@ Capability coverage suites, dynamic and asynchronous protocols, progress and rec
 
 ## 5. Foundational Manipulation Classics
 
-Classical planning, control, visuomotor policy learning, and world-model milestones traced in Section 2 (*Evolution of Robot Intelligence for Manipulation*).
+Classical planning, control, visuomotor policy learning, and world-model milestones traced in Section 2 (*Background and Evolution of Manipulation Paradigms*).
 
 <details>
 <summary><strong>Expand 60 foundational and historical works</strong></summary>
@@ -583,10 +587,10 @@ If you find this survey or paper list useful in your research, please consider c
 
 ```bibtex
 @article{mind2act2026survey,
-  title   = {Understanding Mind--Act Coordination in Robotic Manipulation: A Comprehensive Survey},
+  title   = {From Intent to Outcome: A Survey of Mind--Act Coordination in Robotic Manipulation},
   author  = {Mind2Act Survey Team},
   year    = {2026},
-  note    = {Working manuscript; companion repository: https://github.com/SinceTodayL/Awesome-Mind2Act}
+  note    = {ACM Computing Surveys manuscript; companion repository: https://github.com/SinceTodayL/Awesome-Mind2Act}
 }
 
 @misc{huang2026mind2actworld,
